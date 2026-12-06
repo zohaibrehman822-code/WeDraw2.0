@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace WeDraw.Mode4
 {
-    /// <summary>Draws tracing ink inside the authored letter mask.</summary>
+    /// <summary>Reveals each stroke through its own authored fill mask.</summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public class AlphabetTraceGraphic : MaskableGraphic
     {
@@ -21,12 +22,15 @@ namespace WeDraw.Mode4
             new Stroke { start = new Vector2(0.2676f, 0.3522f), end = new Vector2(0.7324f, 0.3522f) }
         };
 
+        [Tooltip("Stroke tiles in tracing order, followed by the complete letter tile.")]
+        [SerializeField] Texture2D strokeMasks;
         [SerializeField] Color inkColor = new Color32(72, 192, 158, 255);
-        [SerializeField] float strokeWidth = 145f;
 
+        readonly List<Vector2> visiblePolygon = new List<Vector2>(5);
         int currentStroke;
         float progress;
 
+        public override Texture mainTexture => strokeMasks != null ? strokeMasks : Texture2D.whiteTexture;
         public int StrokeCount => strokes.Length;
 
         public Vector2 GetStart(int index) => ToLocal(strokes[index].start);
@@ -48,42 +52,70 @@ namespace WeDraw.Mode4
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
-            float width = strokeWidth * rectTransform.rect.width / 600f;
+            if (strokeMasks == null || strokes.Length == 0) return;
+            Rect area = rectTransform.rect;
+            if (area.width <= 0f || area.height <= 0f) return;
 
-            for (int i = 0; i < strokes.Length; i++)
+            // Render the finished letter once to avoid seams between adjacent mask edges.
+            bool finished = currentStroke >= strokes.Length;
+            int firstTile = finished ? strokes.Length : 0;
+            int tileLimit = finished ? strokes.Length + 1 : strokes.Length;
+            for (int i = firstTile; i < tileLimit; i++)
             {
-                float amount = i < currentStroke ? 1f : i == currentStroke ? progress : 0f;
+                float amount = finished || i < currentStroke ? 1f : i == currentStroke ? progress : 0f;
                 if (amount <= 0f) continue;
-                AddCapsule(mesh, GetStart(i), Vector2.Lerp(GetStart(i), GetEnd(i), amount), width, inkColor);
+
+                BuildVisiblePolygon(area, i, amount);
+                int first = mesh.currentVertCount;
+                foreach (Vector2 point in visiblePolygon)
+                {
+                    Vector2 normalized = (point - area.min) / area.size;
+                    Vector2 uv = new Vector2(normalized.x, (normalized.y + i) / (strokes.Length + 1));
+                    mesh.AddVert(point, inkColor, uv);
+                }
+                for (int vertex = 1; vertex < visiblePolygon.Count - 1; vertex++)
+                    mesh.AddTriangle(first, first + vertex, first + vertex + 1);
             }
         }
 
-        static void AddCapsule(VertexHelper mesh, Vector2 start, Vector2 end, float width, Color tint)
+        void BuildVisiblePolygon(Rect area, int index, float amount)
         {
-            Vector2 normal = (end - start).normalized;
-            if (normal.sqrMagnitude < 0.001f) normal = Vector2.up;
-            Vector2 side = new Vector2(-normal.y, normal.x) * width * 0.5f;
-            int first = mesh.currentVertCount;
-            mesh.AddVert(start - side, tint, Vector2.zero);
-            mesh.AddVert(start + side, tint, Vector2.zero);
-            mesh.AddVert(end + side, tint, Vector2.zero);
-            mesh.AddVert(end - side, tint, Vector2.zero);
-            mesh.AddTriangle(first, first + 1, first + 2);
-            mesh.AddTriangle(first, first + 2, first + 3);
-            AddDisc(mesh, start, width * 0.5f, tint);
-            AddDisc(mesh, end, width * 0.5f, tint);
+            visiblePolygon.Clear();
+            Vector2 bottomLeft = area.min;
+            Vector2 topLeft = new Vector2(area.xMin, area.yMax);
+            Vector2 topRight = area.max;
+            Vector2 bottomRight = new Vector2(area.xMax, area.yMin);
+            if (amount >= 1f)
+            {
+                visiblePolygon.Add(bottomLeft);
+                visiblePolygon.Add(topLeft);
+                visiblePolygon.Add(topRight);
+                visiblePolygon.Add(bottomRight);
+                return;
+            }
+
+            // Clip the rectangle at the finger's progress along the active stroke.
+            // The texture tile confines the result to this stroke's own region.
+            Vector2 start = GetStart(index);
+            Vector2 direction = GetEnd(index) - start;
+            float limit = direction.sqrMagnitude * amount;
+            ClipEdge(bottomLeft, topLeft, start, direction, limit);
+            ClipEdge(topLeft, topRight, start, direction, limit);
+            ClipEdge(topRight, bottomRight, start, direction, limit);
+            ClipEdge(bottomRight, bottomLeft, start, direction, limit);
         }
 
-        static void AddDisc(VertexHelper mesh, Vector2 center, float radius, Color tint)
+        void ClipEdge(Vector2 from, Vector2 to, Vector2 start, Vector2 direction, float limit)
         {
-            const int segments = 24;
-            int first = mesh.currentVertCount;
-            mesh.AddVert(center, tint, Vector2.zero);
-            for (int i = 0; i <= segments; i++)
+            float fromDistance = Vector2.Dot(from - start, direction) - limit;
+            float toDistance = Vector2.Dot(to - start, direction) - limit;
+            bool fromInside = fromDistance <= 0f;
+            bool toInside = toDistance <= 0f;
+            if (fromInside) visiblePolygon.Add(from);
+            if (fromInside != toInside)
             {
-                float angle = i * Mathf.PI * 2f / segments;
-                mesh.AddVert(center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius, tint, Vector2.zero);
-                if (i > 0) mesh.AddTriangle(first, first + i, first + i + 1);
+                float intersection = fromDistance / (fromDistance - toDistance);
+                visiblePolygon.Add(Vector2.Lerp(from, to, intersection));
             }
         }
     }

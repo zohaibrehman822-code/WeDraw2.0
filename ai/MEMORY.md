@@ -163,3 +163,63 @@ URP 17.5, InputSystem 1.19, 2D suite (animation/sprite/tilemap/psd/aseprite/spri
 - Verified the A selection entry, trace raycast, partial and complete masked fill, Refresh and Back. Wide 2400x1080 and tablet 1600x1200 checks retained centered square tracing geometry and hand alignment. Restored the original Game view size and removed temporary presets.
 - Final visual capture is Temp/Mode4BoardReview/board-final.png. Restore copy from before this layout change is Temp/restore/Mode4Board.
 - During verification the existing ReferenceFillImageManager missing-manager error appeared again. Transient Unity/MCP errors also appeared during intermediate editor captures/imports, including JSON parsing, URP settings load and recursive PlayerLoop messages. Final Play-mode console check showed only the Image Fill missing-manager error, with no C# compiler errors.
+
+## 2026-12-06 - Isolated stroke fill
+
+- Fixed the reported bleed from the left diagonal into the A crossbar. Each stroke now has an exclusive fill region in the authored A_StrokeMasks.png atlas under Assets/Mode4/sprites/Alphabets.
+- The left and right regions continue the triangle's inner sloping edges through the crossbar. The middle region remains empty until the third stroke. The apex is shared spatially by splitting its pixels between the two diagonal regions.
+- AlphabetTraceGraphic now reveals a masked rectangle clipped to pointer progress. The previous wide capsule geometry was removed. A final combined letter tile renders completion without seams between the stroke masks.
+- Mode4SceneSetup generates and assigns the atlas in edit mode and saves it in SampleScene2. Runtime UI creation is still absent.
+- Pixel checks found zero overlap between the three stroke masks and zero missing pixels compared with the combined finished mask. The reported crossbar sample belongs only to the third stroke.
+- Play-mode checks passed for partial tracing, stroke transitions, completion and Refresh. Reviewed captures in Temp/Mode4StrokeReview, including left-stroke-fixed.png and complete-fixed.png.
+- During checks, the previously observed URP settings load error appeared around compilation. Final Play-mode Console showed the existing ReferenceFillImageManager missing-manager error, with no C# compiler errors.
+
+## 2026-12-06 - Child-friendly tracing motion and input
+
+- Improved AlphabetTracingController with frame-independent SmoothDamp for ink and hand movement. Stroke transitions wait for the ink reveal to finish and the next hand fades in gently.
+- Increased path tolerance to 60, resume radius to 76 and endpoint assistance to 36 board units. Valid fast swipes are accepted. Small backwards movement preserves ink.
+- Leaving the path freezes progress. Returning near the last valid dot resumes without lifting. Re-entering farther ahead cannot skip an unfinished section. Lift/resume, second-finger isolation and focus/pause recovery preserve progress.
+- Added scene-authored StartHalo and DirectionArrow images, a larger blue touch marker and clearer short instructions. DirectionArrow.png is generated in edit mode in Assets/Mode4/sprites.
+- All UI remains saved in SampleScene2. Optional guide references are guarded for older scene data. Completion still produces only the existing Debug.Log.
+- Verified wrong-start rejection, gentle wobble, off-path recovery, skip prevention, lift/resume, second-finger isolation, fast swipe and endpoint assistance.
+- A frame sampler observed 50 intermediate monotonic ink frames before the next stroke. Initial sampling was blocked by the editor's background pause. Game view was focused and Application.runInBackground was enabled temporarily for verification, then restored. Project settings were preserved.
+- Verified all three strokes, one completion log, hand/halo/arrow hiding on completion, hand fade-in, reset during a pending smooth finish, Back and A entry.
+- Initial null-reference errors from entering Play before authoring the new references were corrected by guarding optional visuals and assigning all references in the saved scene.
+- Final captures are Temp/Mode4FriendlyReview/friendly-final.png and friendly-partial.png. Final checks showed no C# compiler errors. Previously observed Image Fill missing-manager and empty JSON errors appeared during Play checks.
+
+## 2026-12-06 - Continuous one-finger A route
+
+- User approved a continuous crossbar drawn right-to-left.
+- Route is now left diagonal up, right diagonal down, retrace the filled right diagonal up to the crossbar junction, then crossbar right-to-left. The return segment adds no ink.
+- AlphabetTracingController retains pointer ownership across every phase. Drag positions received while smooth ink finishes are queued and validated on the next phase, including a fast gesture released before the reveal finishes.
+- Updated both the graphic defaults and the scene authoring data to use a right-to-left crossbar. Hand and arrow guide the return with the prompt "Follow the line back up".
+- Verified a complete route with one pointer-down and zero pointer-ups between strokes. Also verified an entire rapid route with immediate final release, live return-stage guidance, an unfilled crossbar during return, right-to-left reveal, one completion log per attempt, second-finger isolation and reset cancellation of pending input.
+- Existing per-stroke fill masks and scene-authored UI remain in use. SampleScene2 is saved. Review captures are in Temp/Mode4ContinuousReview.
+- Original runtime background setting was restored after testing. Previously observed Image Fill/JSON/URP errors remain outside the tracing change.
+
+## 2026-12-06 - Final approved A gesture grouping
+
+- User corrected the full continuous route. The approved flow is now / and backslash together in one continuous touch, followed by lifting the finger and drawing the crossbar left-to-right with a new touch.
+- Removed the no-ink return route and right-to-left crossbar. Restored crossbar direction in AlphabetTraceGraphic defaults and Mode4SceneSetup scene data.
+- AlphabetTracingController retains pointer ownership only through the apex into the right diagonal. At the end of the diagonals it clears queued movement and waits for that pointer to lift before accepting the separate crossbar touch.
+- The prompt at this boundary is "Lift your finger for the middle line". The hand/arrow show the left end of the crossbar.
+- Verified both diagonals with one pointer-down and no intermediate pointer-up, rejection of held-finger crossbar movement and second-finger bypass, then a new touch filling the middle line left-to-right. Completion logged once and reset passed.
+- SampleScene2 is saved. Captures are in Temp/Mode4TwoStrokeReview. Temporary runtime background setting was restored.
+- This entry supersedes the previous full-continuous/right-to-left route notes.
+
+## 2026-12-06 - Opening hand demonstration
+
+- Mode4 now plays one automatic hand demonstration whenever the tracing screen opens. It draws / and backslash continuously, briefly lifts for the separate left-to-right middle line, shows the finished preview, then clears the ink and returns to child tracing.
+- Added the serialized Opening demonstration / Demo Speed field to AlphabetTracingController on Mode4DrawingPanel/Content/LetterClip/TracingSurface. Default speed is 850 board units per second; larger values are faster. The field remains editable in the Inspector.
+- The first demo frame shows the starting point before animation advances. The demo uses unscaled time, blocks drawing input, and never fires the child completion log.
+- Reset cancels the demo and enables child tracing immediately. Close cancels it, and reopening starts a fresh single pass. Runtime UI creation is still absent.
+- Verified all three demo stages, hand alignment, input blocking, clear/reset after one pass, cancellation and reopening. Controlled editor-frame timing measured about 1.78 seconds at speed 850 and 1.08 seconds at double speed.
+- Verified child tracing afterward retains joined diagonals, a separate left-to-right middle stroke, and one completion Debug.Log.
+- Restored the scene's saved inactive Mode4/selection panel state after testing and restored the temporary runtime background setting.
+
+## 2026-12-06 - Thumb-only opening tutorial
+
+- Per the user's correction, the opening tutorial now moves only the thumb along the approved route. It never writes letter ink. Progress indicators stay neutral during the tutorial.
+- Removed preview fill updates from DemonstrateOpening. Demo Speed remains adjustable in the Inspector.
+- Verified all three tutorial stages over 351 sampled frames with zero letter ink while the hand moved. Verified that normal child tracing still produces colour afterward.
+- Restored temporary runtime background settings after testing.

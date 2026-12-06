@@ -77,3 +77,43 @@ Read across the repo (36 C# scripts, manifest, settings, scenes, git history) â€
 - Saved the scene with centered A and top-corner icon buttons. All UI remains scene-authored.
 - Checked partial/complete tracing, icon raycasting/navigation, and wide/tablet alignment. Final screenshot is Temp/Mode4BoardReview/board-final.png.
 - Image Fill's missing-manager error remains outside this change. Intermediate Unity/MCP capture/import errors were also observed and recorded in MEMORY.md.
+
+## 2026-12-06 - Fix colour bleed between A strokes
+
+- Replaced the wide capsule fill with independent per-stroke mask regions and a progress-clipped reveal.
+- Updated AlphabetTraceGraphic.cs, Editor/Mode4SceneSetup.cs, SampleScene2.unity and generated sprites/Alphabets/A_StrokeMasks.png.
+- Verified the circled crossbar location remains unfilled during the left diagonal. Mask checks reported zero overlapping or missing pixels. Partial/full tracing, completion logging and reset passed in Play mode.
+- Saved review images in Temp/Mode4StrokeReview and updated MEMORY.md. The existing Image Fill error remains.
+
+## 2026-12-06 - Smooth, forgiving child-friendly tracing
+
+- Updated AlphabetTracingController.cs, Editor/Mode4SceneSetup.cs and SampleScene2.unity. Added sprites/DirectionArrow.png.
+- Added smooth ink/hand movement, a pulsing start/resume halo, direction arrow, softer hand transitions and clearer prompts.
+- Relaxed touch tolerance, supported fast continuous swipes and recoverable off-path input, and added focus/pause recovery. Per-stroke mask isolation and completion Debug.Log remain in place.
+- Verified the input rules, 50 monotonic animation frames, all stroke transitions, completion, reset cancellation and navigation. Captures are in Temp/Mode4FriendlyReview.
+- Saved all scene references and restored temporary runtime background settings. Existing Image Fill and JSON errors were observed in the Console.
+
+## 2026-12-06 - Continuous A without lifting
+
+- Implemented the user-approved one-finger route with a no-ink return up the right diagonal and right-to-left crossbar.
+- Updated AlphabetTracingController.cs, AlphabetTraceGraphic.cs defaults, Editor/Mode4SceneSetup.cs and SampleScene2.unity.
+- Retained pointer ownership and queued drag samples through smooth transitions. Reset clears the queued route.
+- Verified one-touch completion, rapid gesture followed by release, guided return without crossbar fill, right-to-left fill and second-finger rejection. Captures are in Temp/Mode4ContinuousReview.
+
+## 2026-12-06 - Correct gesture grouping
+
+- Applied the clarified flow: continuous / plus backslash, then lift and draw a separate left-to-right crossbar.
+- Removed the return route and added a lift gate before the crossbar. Updated controller, graphic defaults, editor setup and SampleScene2.
+- Verified continuous diagonals, blocked crossbar without lifting, separate left-to-right touch, one completion log and reset. Review images are in Temp/Mode4TwoStrokeReview.
+
+## 2026-12-06 - Adjustable opening demonstration
+
+- Added a one-pass opening hand demo in AlphabetTracingController.cs and saved Demo Speed 850 in SampleScene2.
+- The demo draws the full approved route, then clears for the child. Reset/Close cancel it. Drawing input is blocked during the demo, and the demo produces no completion log.
+- Verified hand/path alignment, all stages, reset, cancellation, reopening, adjustable speed, and normal child completion afterward. Speed timing measured about 1.78 seconds at default and 1.08 seconds at double speed.
+- Updated MEMORY.md with the Inspector object path and behaviour.
+
+## 2026-12-06 - Remove tutorial colouring
+
+- Updated AlphabetTracingController.cs so the opening tutorial moves the thumb without colouring A.
+- Verified zero ink during all three tutorial stages and normal colour rendering during child tracing afterward. Inspector Demo Speed is still available.
