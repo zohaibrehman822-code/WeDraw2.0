@@ -122,3 +122,44 @@ URP 17.5, InputSystem 1.19, 2D suite (animation/sprite/tilemap/psd/aseprite/spri
 - Managers are plain MonoBehaviours, no singletons/events — cross-object calls via inspector refs + `FindObjectOfType` fallbacks
 - Sound managers per mode, gated by `allowBrushingSound` flag
 - Screenshots: desktop → Desktop folder, Android → `persistentDataPath` + MediaScanner
+
+## 2026-12-06 - Current session update
+
+- Unity MCP v10.3.0 is already installed and was verified responding for M:/FunsolUnity/WeDraw2.0 in this Codex chat.
+- Unity version is 6000.5.2f1. Current supplied AGENTS.md context identifies Mode4DrawingPanel as the active GameObject, with tag Untagged and layer UI.
+- The editor reported Assets/Scenes/SampleScene2.unity as its active scene during this session.
+- Assets/Scripts/Mode4 contains DrawingReward, GuidedDrawing, GuidedDrawingManager, GuidedPathBuilder, MoveOnComplete, RewardPresenter, and the newly added TestManager.
+- TestManager.cs is a MonoBehaviour with public void LogTestMessage(), which calls Debug.Log("TestManager test function called.").
+- Unity completed compilation after adding TestManager and generated its .meta file. No C# compiler errors were observed. The Console did contain an ArgumentException reporting an empty JSON document.
+- Earlier architecture and known-issue notes above were analyzed on 2026-10-07. Recheck their current state before relying on them for changes, especially scene/build settings and the older AGENTS.md observations.
+
+## 2026-12-06 - Existing Mode4 discarded
+
+- At the user's request, removed the old Mode4 implementation, including TestManager, from Assets/Scripts/Mode4 and removed its dedicated Assets/UI/Mode4 and Assets/Sounds/MOde4 assets.
+- Removed Mode4DrawingPanel, Mode4Manager, and GuidedDrawingManager objects where present from SampleScene and SampleScene2. Removed references to these objects and old guided drawing components before deleting scripts.
+- Mode4 is now awaiting a fresh implementation. Earlier notes describing its scripts and TestManager are historical.
+
+## 2026-12-06 - Fresh Mode4 A tracing
+
+- Added a fresh A tracing screen in Assets/Scenes/SampleScene2.unity under the scene-root Mode4DrawingPanel. The existing AlphabetSelectionPanel A-Button opens it. Back returns to alphabet selection. Try again resets all ink.
+- Stroke order: bottom-left to apex (/), apex to bottom-right (backslash), then middle left to right (-). Each stroke requires a new touch. The hand moves with accepted tracing, without an automatic demonstration.
+- Completion logs "Alphabet A tracing complete." once per attempt. No reward or sound added.
+- Runtime scripts live in Assets/Mode4/scripts: AlphabetTraceGraphic and AlphabetTracingController. Scene authoring utility is in scripts/Editor/Mode4SceneSetup.cs and is guarded against running in Play mode.
+- GuideHand.png was generated with ImageGen and copied into Assets/Mode4/sprites. Circle.png and RoundedPanel.png were authored as simple UI shapes there.
+- All UI objects and references are serialized in the scene. Runtime code updates existing UI and its mesh only.
+- A dedicated CanvasScaler uses a 1600x900 reference and Expand scaling. Fixed centered content and a 600x600 tracing surface scale uniformly. Extra space is retained at different aspect ratios to preserve relative positions and avoid stretching.
+- Play-mode checks passed for A-button entry, UI raycasting, wrong-start/off-path/skip rejection, lift/resume, second-finger isolation, stroke order, completion logging, reset and back.
+- Reviewed Game view captures at 1920x1080, 2400x1080, 1600x1200, and 1080x1920. The portrait check passed after allowing the CanvasScaler a frame to settle. Review captures are in Temp/Mode4Review; the original Game view size was restored and temporary presets removed.
+- An existing Image Fill error appeared during Play mode: [ReferenceFillImageManager] ImageFillManager not found in scene! It is outside the new Mode4 implementation.
+
+## 2026-12-06 - Mode4 wooden-board layout
+
+- Updated SampleScene2 Mode4 to the user's board reference with supplied Assets/NewUI/GameStartPanel/Background.png, Blue-Splash-1.png and Leftt-splash-1.png.
+- Back uses Assets/NewUI/GameMainMenu/Back-Button-1.png at the top-left board corner. Refresh uses Assets/Refresh-Button.png at the top-right.
+- Generated the wooden board asset at Assets/Mode4/sprites/WoodenBoard.png. Final texture is opaque with a clean white writing surface.
+- The displayed A now uses the supplied Assets/Mode4/sprites/Alphabets/A (Uppercase).jpeg. A_Centered.asset crops unused side margins through sprite metadata. A_TraceMask.png restricts ink to the letter interior and preserves its black outline/dashed guide.
+- Updated AlphabetTraceGraphic to draw ink only and matched its three stroke endpoints to the supplied letter. Order remains /, backslash, then - with completion Debug.Log.
+- Updated the edit-mode authoring utility Mode4SceneSetup to update the existing screen in place. All UI, sprites and references remain saved in the project.
+- Verified the A selection entry, trace raycast, partial and complete masked fill, Refresh and Back. Wide 2400x1080 and tablet 1600x1200 checks retained centered square tracing geometry and hand alignment. Restored the original Game view size and removed temporary presets.
+- Final visual capture is Temp/Mode4BoardReview/board-final.png. Restore copy from before this layout change is Temp/restore/Mode4Board.
+- During verification the existing ReferenceFillImageManager missing-manager error appeared again. Transient Unity/MCP errors also appeared during intermediate editor captures/imports, including JSON parsing, URP settings load and recursive PlayerLoop messages. Final Play-mode console check showed only the Image Fill missing-manager error, with no C# compiler errors.

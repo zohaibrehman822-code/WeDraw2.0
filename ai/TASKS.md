@@ -46,3 +46,34 @@ Read across the repo (36 C# scripts, manifest, settings, scenes, git history) â€
 ---
 
 *How to use: when finishing a task, append a dated section here with: what was done, files touched, verification result, open questions.*
+
+## 2026-12-06 - Codex session
+
+- Verified that CoplayDev Unity MCP v10.3.0 was already installed and connected to the WeDraw2.0 editor.
+- Added Assets/Scripts/Mode4/TestManager.cs with public LogTestMessage() and a Debug.Log message. Unity generated TestManager.cs.meta and completed compilation.
+- Read ai/MEMORY.md and ai/TASKS.md at the user's request and adopted their project context for this chat.
+- Appended current verified facts to ai/MEMORY.md. Historical architecture and issue notes have not received a fresh full-project audit.
+- Files added for the script task: TestManager.cs and TestManager.cs.meta. Files updated for the memory request: ai/MEMORY.md and ai/TASKS.md.
+
+## 2026-12-06 - Discard old Mode4
+
+- User requested removal of all existing Mode4-related setup before a fresh implementation.
+- Removed old Mode4 scene objects from SampleScene.unity and SampleScene2.unity and cleared their external callbacks/references using the editor.
+- Deleted dedicated Mode4 script, image, and sound folders with their .meta files, including the earlier TestManager test script.
+- Updated ai/MEMORY.md to mark the old Mode4 implementation as removed.
+
+## 2026-12-06 - New A tracing implementation
+
+- Built the user-approved A tracing screen in SampleScene2 with /, backslash, and - strokes in order, a hand that guides during tracing, and Debug.Log on completion.
+- Created scene-authored uGUI with cream/teal/mint styling, generated hand sprite, reset/back controls and A selection entry.
+- Saved all new scripts under Assets/Mode4/scripts and sprites under Assets/Mode4/sprites. Runtime scripts create no UI objects.
+- Verified tracing rules and navigation in Play mode, checked multiple aspect ratios and reviewed initial/partial/complete captures. Compilation succeeded. The old Image Fill missing-manager error was observed during Play mode.
+- Updated ai/MEMORY.md. Restore copy of the scene before this implementation is in Temp/restore/Mode4A.
+
+## 2026-12-06 - Board appearance update
+
+- Applied the user's board layout reference in SampleScene2 with the supplied blue background, Back and Refresh icons, and A alphabet image.
+- Generated WoodenBoard.png and authored A_Centered.asset/A_TraceMask.png in Assets/Mode4/sprites. Updated the tracing graphic and edit-mode scene utility under Assets/Mode4/scripts.
+- Saved the scene with centered A and top-corner icon buttons. All UI remains scene-authored.
+- Checked partial/complete tracing, icon raycasting/navigation, and wide/tablet alignment. Final screenshot is Temp/Mode4BoardReview/board-final.png.
+- Image Fill's missing-manager error remains outside this change. Intermediate Unity/MCP capture/import errors were also observed and recorded in MEMORY.md.

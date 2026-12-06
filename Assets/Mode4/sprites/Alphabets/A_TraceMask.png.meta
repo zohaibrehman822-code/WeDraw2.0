@@ -1,0 +1,1196 @@
+fileFormatVersion: 2
+guid: 11492081df7346a4fa8941d79c621ca2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4725706441929182642
+    second: A_TraceMask_0
+  - first:
+      213: 5376935839740821432
+    second: A_TraceMask_1
+  - first:
+      213: -6516960400181601656
+    second: A_TraceMask_2
+  - first:
+      213: -9108456433359858802
+    second: A_TraceMask_3
+  - first:
+      213: -1870761356936094253
+    second: A_TraceMask_4
+  - first:
+      213: 6209935441147716160
+    second: A_TraceMask_5
+  - first:
+      213: 376319080276088569
+    second: A_TraceMask_6
+  - first:
+      213: -3485137711753685919
+    second: A_TraceMask_7
+  - first:
+      213: -1539441629945470460
+    second: A_TraceMask_8
+  - first:
+      213: -4341584689618977362
+    second: A_TraceMask_9
+  - first:
+      213: -727288003251237229
+    second: A_TraceMask_10
+  - first:
+      213: -5417404855820337986
+    second: A_TraceMask_11
+  - first:
+      213: -4294006715694481337
+    second: A_TraceMask_12
+  - first:
+      213: -797570264333580944
+    second: A_TraceMask_13
+  - first:
+      213: 108915511908581398
+    second: A_TraceMask_14
+  - first:
+      213: 3457199244858694990
+    second: A_TraceMask_15
+  - first:
+      213: 6506793730746002395
+    second: A_TraceMask_16
+  - first:
+      213: 1998755555700071165
+    second: A_TraceMask_17
+  - first:
+      213: -1486313648779273376
+    second: A_TraceMask_18
+  - first:
+      213: -2352999366341404163
+    second: A_TraceMask_19
+  - first:
+      213: -8335363984029810824
+    second: A_TraceMask_20
+  - first:
+      213: -4099005790665653046
+    second: A_TraceMask_21
+  - first:
+      213: 6429696604587724518
+    second: A_TraceMask_22
+  - first:
+      213: -1631412658233292939
+    second: A_TraceMask_23
+  - first:
+      213: -5006078717581526845
+    second: A_TraceMask_24
+  - first:
+      213: -3706463982099912018
+    second: A_TraceMask_25
+  - first:
+      213: -7933071028425281605
+    second: A_TraceMask_26
+  - first:
+      213: -4822151025967171293
+    second: A_TraceMask_27
+  - first:
+      213: 4880254290566193407
+    second: A_TraceMask_28
+  - first:
+      213: -4056484193453499019
+    second: A_TraceMask_29
+  - first:
+      213: -2892957595203299151
+    second: A_TraceMask_30
+  - first:
+      213: -5019906120521641917
+    second: A_TraceMask_31
+  - first:
+      213: 4835368864579161842
+    second: A_TraceMask_32
+  - first:
+      213: 6949279109830576213
+    second: A_TraceMask_33
+  - first:
+      213: 2480948923514453723
+    second: A_TraceMask_34
+  - first:
+      213: 2077506364890325936
+    second: A_TraceMask_35
+  - first:
+      213: 7968229420277162936
+    second: A_TraceMask_36
+  - first:
+      213: -3349518904523070315
+    second: A_TraceMask_37
+  - first:
+      213: -843193307537241145
+    second: A_TraceMask_38
+  - first:
+      213: 3640042683723641950
+    second: A_TraceMask_39
+  - first:
+      213: -3866536640853106912
+    second: A_TraceMask_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: A_TraceMask_0
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1426
+        width: 23
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdc6f798f4159140800000000000000
+      internalID: 4725706441929182642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_1
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 1428
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf71d378a6be9a40800000000000000
+      internalID: 5376935839740821432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_2
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1427
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a53eb5b0b1f85a0800000000000000
+      internalID: -6516960400181601656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_3
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 1435
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83d67de123489180800000000000000
+      internalID: -9108456433359858802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_4
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1421
+        width: 38
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dddb442578b906e0800000000000000
+      internalID: -1870761356936094253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_5
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1421
+        width: 34
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042e7bfc16f1e2650800000000000000
+      internalID: 6209935441147716160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_6
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 1422
+        width: 46
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6de0ea534f83500800000000000000
+      internalID: 376319080276088569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_7
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 307
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1649a9957bd42afc0800000000000000
+      internalID: -3485137711753685919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_8
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 93
+        width: 1217
+        height: 1339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402e6ae6efdc2aae0800000000000000
+      internalID: -1539441629945470460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_9
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 319
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead7cfc3ab79fb3c0800000000000000
+      internalID: -4341584689618977362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_10
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 312
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e8ec41a6728e5f0800000000000000
+      internalID: -727288003251237229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_11
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 288
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc3a5c7cf281d4b0800000000000000
+      internalID: -5417404855820337986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_12
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 302
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74083e784af9864c0800000000000000
+      internalID: -4294006715694481337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_13
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 292
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0758bfef1167ee4f0800000000000000
+      internalID: -797570264333580944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_14
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 222
+        width: 10
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61047ddb412f28100800000000000000
+      internalID: 108915511908581398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_15
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d1d8b65607aff20800000000000000
+      internalID: 3457199244858694990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_16
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 217
+        width: 14
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbaad37c66cc4a50800000000000000
+      internalID: 6506793730746002395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_17
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 207
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa575a86910dbb10800000000000000
+      internalID: 1998755555700071165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_18
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 194
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b52bb7c9d8f5be0800000000000000
+      internalID: -1486313648779273376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_19
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 185
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df950840b87785fd0800000000000000
+      internalID: -2352999366341404163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_20
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 196
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f71528e96d25c80800000000000000
+      internalID: -8335363984029810824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_21
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 186
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4ca1b63f76d17c0800000000000000
+      internalID: -4099005790665653046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_22
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 182
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee8cf1fefeda3950800000000000000
+      internalID: 6429696604587724518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_23
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 169
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577cde7b4de0c59e0800000000000000
+      internalID: -1631412658233292939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_24
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 166
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8f8e00ee5d68ab0800000000000000
+      internalID: -5006078717581526845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_25
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 105
+        width: 73
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaaa72e55aeff8cc0800000000000000
+      internalID: -3706463982099912018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_26
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 105
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfa4cc4ee118e190800000000000000
+      internalID: -7933071028425281605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_27
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 95
+        width: 39
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329f0f3d037441db0800000000000000
+      internalID: -4822151025967171293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_28
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 96
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff026caab652ab340800000000000000
+      internalID: 4880254290566193407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_29
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 101
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d97344e1974b7c0800000000000000
+      internalID: -4056484193453499019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_30
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 105
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b893ab05662ad7d0800000000000000
+      internalID: -2892957595203299151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_31
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 101
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3409f70eaf5b55ab0800000000000000
+      internalID: -5019906120521641917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_32
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 98
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe893b0d5eaa1340800000000000000
+      internalID: 4835368864579161842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_33
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 100
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5588e72188cc07060800000000000000
+      internalID: 6949279109830576213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_34
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 104
+        width: 32
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde77fbb6e91e6220800000000000000
+      internalID: 2480948923514453723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_35
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 94
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3a6e12809c4dc10800000000000000
+      internalID: 2077506364890325936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_36
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 95
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3ef64b076d49e60800000000000000
+      internalID: 7968229420277162936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_37
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 97
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59462778d4e1481d0800000000000000
+      internalID: -3349518904523070315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_38
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 96
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb814b77206c44f0800000000000000
+      internalID: -843193307537241145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_39
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 96
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e547b9af887048230800000000000000
+      internalID: 3640042683723641950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A_TraceMask_40
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 98
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f1be2396d475ac0800000000000000
+      internalID: -3866536640853106912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      A_TraceMask_0: 4725706441929182642
+      A_TraceMask_1: 5376935839740821432
+      A_TraceMask_10: -727288003251237229
+      A_TraceMask_11: -5417404855820337986
+      A_TraceMask_12: -4294006715694481337
+      A_TraceMask_13: -797570264333580944
+      A_TraceMask_14: 108915511908581398
+      A_TraceMask_15: 3457199244858694990
+      A_TraceMask_16: 6506793730746002395
+      A_TraceMask_17: 1998755555700071165
+      A_TraceMask_18: -1486313648779273376
+      A_TraceMask_19: -2352999366341404163
+      A_TraceMask_2: -6516960400181601656
+      A_TraceMask_20: -8335363984029810824
+      A_TraceMask_21: -4099005790665653046
+      A_TraceMask_22: 6429696604587724518
+      A_TraceMask_23: -1631412658233292939
+      A_TraceMask_24: -5006078717581526845
+      A_TraceMask_25: -3706463982099912018
+      A_TraceMask_26: -7933071028425281605
+      A_TraceMask_27: -4822151025967171293
+      A_TraceMask_28: 4880254290566193407
+      A_TraceMask_29: -4056484193453499019
+      A_TraceMask_3: -9108456433359858802
+      A_TraceMask_30: -2892957595203299151
+      A_TraceMask_31: -5019906120521641917
+      A_TraceMask_32: 4835368864579161842
+      A_TraceMask_33: 6949279109830576213
+      A_TraceMask_34: 2480948923514453723
+      A_TraceMask_35: 2077506364890325936
+      A_TraceMask_36: 7968229420277162936
+      A_TraceMask_37: -3349518904523070315
+      A_TraceMask_38: -843193307537241145
+      A_TraceMask_39: 3640042683723641950
+      A_TraceMask_4: -1870761356936094253
+      A_TraceMask_40: -3866536640853106912
+      A_TraceMask_5: 6209935441147716160
+      A_TraceMask_6: 376319080276088569
+      A_TraceMask_7: -3485137711753685919
+      A_TraceMask_8: -1539441629945470460
+      A_TraceMask_9: -4341584689618977362
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
