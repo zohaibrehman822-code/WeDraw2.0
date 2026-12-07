@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7128d8915b6920b47a70dcfd50bf2522, type: 3}
+  m_Name: Letter_A
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
+  letter: A
+  rewardPicture: {fileID: 21300000, guid: 5faa9e21f6e82ff4698eb2f8cd746b82, type: 3}
+  rewardWord: Apple
+  completionVoice: {fileID: 0}
+  objectTapVoice: {fileID: 0}
+  successSound: {fileID: 0}
+  showAppleFace: 1
+  demoSpeed: 850
+  letterSprite: {fileID: 21300000, guid: 8460375b701f75444a40865617e1c553, type: 2}
+  clipSprite: {fileID: 21300000, guid: 11492081df7346a4fa8941d79c621ca2, type: 3}
+  strokeMasks: {fileID: 2800000, guid: 89a6d55c9e33995468d8fa895c771174, type: 3}
+  inkMaterial: {fileID: 0}
+  useProgressTexture: 0
+  inkColor: {r: 1, g: 0, b: 0, a: 1}
+  strokes:
+  - start: {x: 0.1901, y: 0.1569}
+    end: {x: 0.5, y: 0.84375}
+    points: []
+    liftBefore: 0
+    instruction: Trace up
+  - start: {x: 0.5, y: 0.84375}
+    end: {x: 0.8099, y: 0.1569}
+    points: []
+    liftBefore: 0
+    instruction: Trace down
+  - start: {x: 0.2676, y: 0.3522}
+    end: {x: 0.7324, y: 0.3522}
+    points: []
+    liftBefore: 1
+    instruction: Trace across

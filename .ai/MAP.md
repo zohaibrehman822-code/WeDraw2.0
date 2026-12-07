@@ -1,0 +1,39 @@
+# Project Map
+
+## Agent Entry Points
+- AGENTS.md: shared startup, narrow inspection and memory maintenance instructions.
+- .ai/STATE.md and TASK.md: current state and active task.
+- .ai/PROJECT.md and DECISIONS.md: stable context and approved choices.
+- .ai/MEMORY.md and TASKS.md: historical detail, loaded selectively.
+
+## Mode4 Alphabet Lessons
+- Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Mode4DrawingPanel. Separate B/C panels were removed.
+- Assets/Mode4/Data/Letter_A.asset, Letter_B.asset, Letter_C.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
+- Assets/Mode4/scripts/AlphabetLesson.cs: letter data schema.
+- Assets/Mode4/scripts/AlphabetLessonPanel.cs and AlphabetLessonButton.cs: data loading, shared navigation and selection bindings.
+- Assets/Mode4/scripts/AlphabetTracingController.cs: input, tutorial, transitions, reset and completion.
+- Assets/Mode4/scripts/AlphabetCompletionReward.cs: shared reward animation/content/audio and Retry/Next actions.
+- Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage when nested under the main Canvas.
+- .ai/SIDE_BY_SIDE_REWARD.md: current filled-letter-left/reward-right layout, tuning and verification.
+- Assets/Mode4/scripts/Editor/Mode4AppleRewardSetup.cs: edit-mode reward authoring; preserves assigned audio clips when rerun.
+- .ai/APPLE_REWARD.md: reward Inspector setup and verification notes.
+- .ai/SHARED_ALPHABET_SETUP.md: current drag-and-drop instructions and verification.
+- Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs: migration/shared scene authoring. Older setup menus route here after migration.
+- Assets/Mode4/scripts/AlphabetTraceGraphic.cs: paths, projection and masked ink rendering.
+- Assets/Mode4/scripts/Editor/Mode4SceneSetup.cs: A editor authoring.
+- Assets/Mode4/scripts/Editor/Mode4AlphabetSetup.cs: B/C editor authoring.
+- Assets/Mode4/sprites/Alphabets/: supplied letters, centered sprite assets, masks and curve progress textures.
+- Assets/Mode4/shaders/ and materials/: curved stroke fill.
+- Assets/Mode4/sprites/: board, hand and guidance sprites.
+
+## Shared Artwork
+- Assets/NewUI/GameStartPanel/: blue background/splashes.
+- Assets/NewUI/GameMainMenu/Back-Button-1.png: Back icon.
+- Assets/Refresh-Button.png: Reset icon.
+
+## Other Systems / Configuration
+- Assets/Scripts/DrawingMode/, ImageFill/, Mode3/, UI/, Sounds/, Level/: existing systems.
+- Assets/Scenes/: SampleScene, SampleScene2 and TestScene.
+- Packages/manifest.json: package references and MCP source.
+- ProjectSettings/ProjectVersion.txt: required Unity version.
+- ProjectSettings/EditorBuildSettings.asset: build scenes; inspect before a build.

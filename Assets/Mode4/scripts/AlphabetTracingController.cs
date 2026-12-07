@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -22,6 +22,7 @@ namespace WeDraw.Mode4
         [SerializeField] Image[] strokeIndicators;
         [SerializeField] GameObject tracingPanel;
         [SerializeField] GameObject selectionPanel;
+        [SerializeField] AlphabetCompletionReward completionReward;
 
         [Header("Tracing rules, in 600-unit board coordinates")]
         [SerializeField, Min(1f)] float pathTolerance = 60f;
@@ -53,6 +54,7 @@ namespace WeDraw.Mode4
         public int CurrentStroke => strokeIndex;
         public float StrokeProgress => progress;
         public bool IsComplete => complete;
+        public void SetDemoSpeed(float speed) => demoSpeed = Mathf.Max(1f, speed);
 
         void OnEnable()
         {
@@ -97,6 +99,7 @@ namespace WeDraw.Mode4
         public void ResetTracing()
         {
             StopOpeningDemo();
+            if (completionReward != null) completionReward.HideReward();
             activePointer = null;
             pendingPositions.Clear();
             awaitingLift = false;
@@ -145,7 +148,7 @@ namespace WeDraw.Mode4
                 if (handOpacity != null) handOpacity.alpha = 1f;
                 UpdateGuide(true);
 
-                float length = Vector2.Distance(traceGraphic.GetStart(index), traceGraphic.GetEnd(index));
+                float length = traceGraphic.GetStrokeLength(index);
                 while (progress < 1f)
                 {
                     float step = Scaled(Mathf.Max(1f, demoSpeed)) * Time.unscaledDeltaTime / Mathf.Max(1f, length);
@@ -155,7 +158,7 @@ namespace WeDraw.Mode4
                     yield return null;
                 }
 
-                if (index == 1)
+                if (index + 1 < traceGraphic.StrokeCount && traceGraphic.RequiresLiftBefore(index + 1))
                 {
                     // Demonstrate lifting between the joined diagonals and the separate middle line.
                     guideHand.gameObject.SetActive(false);
@@ -216,13 +219,10 @@ namespace WeDraw.Mode4
 
         void TracePosition(Vector2 position)
         {
-            Vector2 start = traceGraphic.GetStart(strokeIndex);
             Vector2 end = traceGraphic.GetEnd(strokeIndex);
-            Vector2 direction = end - start;
-            float projected = Mathf.Clamp01(Vector2.Dot(position - start, direction) / direction.sqrMagnitude);
-            Vector2 nearest = Vector2.Lerp(start, end, projected);
-
-            if (Vector2.Distance(position, nearest) > Scaled(pathTolerance))
+            traceGraphic.ProjectPoint(strokeIndex, position, out float projected, out float distance);
+            if (distance > Scaled(pathTolerance) ||
+                !traceGraphic.IsMovementOnPath(strokeIndex, progress, position, Scaled(pathTolerance)))
             {
                 needsResume = true;
                 RefreshInstruction();
@@ -260,7 +260,8 @@ namespace WeDraw.Mode4
             handVelocity = Vector2.zero;
             needsResume = false;
             complete = strokeIndex == traceGraphic.StrokeCount;
-            awaitingLift = strokeIndex == 2 && activePointer.HasValue;
+            bool newTouch = !complete && traceGraphic.RequiresLiftBefore(strokeIndex);
+            awaitingLift = newTouch && activePointer.HasValue;
             if (handOpacity != null && (!activePointer.HasValue || awaitingLift)) handOpacity.alpha = 0f;
             traceGraphic.SetProgress(strokeIndex, 0f);
 
@@ -269,22 +270,23 @@ namespace WeDraw.Mode4
                 activePointer = null;
                 awaitingLift = false;
                 pendingPositions.Clear();
-                Debug.Log("Alphabet A tracing complete.", this);
+                Debug.Log("Alphabet " + traceGraphic.Letter + " tracing complete.", this);
             }
-            else if (strokeIndex == 1)
+            else if (!newTouch)
             {
-                // Keep the same touch through the apex and preserve fast downward movement.
+                // Preserve the same touch between joined path sections.
                 while (pendingPositions.Count > 0 && progress < 1f)
                     TracePosition(pendingPositions.Dequeue());
             }
             else
             {
-                // The middle line starts only with a new touch after both diagonals.
+                // A separate stroke starts with a new touch.
                 pendingPositions.Clear();
             }
 
             RefreshInstruction();
             UpdateGuide(true);
+            if (complete && completionReward != null) completionReward.ShowReward();
         }
 
         bool TryGetPosition(PointerEventData eventData, out Vector2 position)
@@ -295,7 +297,7 @@ namespace WeDraw.Mode4
 
         Vector2 CurrentPoint(float amount)
         {
-            return Vector2.Lerp(traceGraphic.GetStart(strokeIndex), traceGraphic.GetEnd(strokeIndex), amount);
+            return traceGraphic.GetPointAt(strokeIndex, amount);
         }
 
         float Scaled(float value)
@@ -307,10 +309,10 @@ namespace WeDraw.Mode4
         {
             if (demonstrating) instruction.text = "Watch the hand";
             else if (complete) instruction.text = "";
-            else if (awaitingLift) instruction.text = "Lift your finger for the middle line";
+            else if (awaitingLift) instruction.text = traceGraphic.Letter == "A" ? "Lift your finger for the middle line" : "Lift, then start at the dot";
             else if (needsResume) instruction.text = "Come back to the dot";
             else if (!activePointer.HasValue && progress < 1f) instruction.text = "Start at the dot";
-            else instruction.text = strokeIndex == 0 ? "Trace up" : strokeIndex == 1 ? "Trace down" : "Trace across";
+            else instruction.text = traceGraphic.GetInstruction(strokeIndex);
         }
 
         void UpdateGuide(bool snapHand)
@@ -324,6 +326,9 @@ namespace WeDraw.Mode4
             int indicatorStroke = demonstrating ? -1 : strokeIndex;
             for (int i = 0; i < strokeIndicators.Length; i++)
             {
+                strokeIndicators[i].gameObject.SetActive(i < traceGraphic.StrokeCount);
+                strokeIndicators[i].rectTransform.anchoredPosition = new Vector2(
+                    (i - (traceGraphic.StrokeCount - 1) * 0.5f) * 32f, -337f);
                 strokeIndicators[i].color = i < indicatorStroke
                     ? new Color32(72, 192, 158, 255)
                     : i == indicatorStroke ? new Color32(39, 164, 224, 255) : new Color32(213, 225, 216, 255);
@@ -331,9 +336,7 @@ namespace WeDraw.Mode4
             }
             if (complete) return;
 
-            Vector2 start = traceGraphic.GetStart(strokeIndex);
-            Vector2 end = traceGraphic.GetEnd(strokeIndex);
-            float length = Vector2.Distance(start, end);
+            float length = traceGraphic.GetStrokeLength(strokeIndex);
             bool tracing = activePointer.HasValue && !needsResume && !awaitingLift;
             float lead = tracing ? Scaled(handLead) / length : 0f;
             Vector2 handTarget = CurrentPoint(Mathf.Min(1f, displayedProgress + lead));
@@ -351,17 +354,11 @@ namespace WeDraw.Mode4
             if (directionArrow != null)
             {
                 directionArrow.anchoredPosition = CurrentPoint(Mathf.Min(0.98f, displayedProgress + Scaled(70f) / length));
-                directionArrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(end.y - start.y, end.x - start.x) * Mathf.Rad2Deg - 90f);
+                Vector2 tangent = CurrentPoint(Mathf.Min(1f, displayedProgress + Scaled(82f) / length)) - CurrentPoint(Mathf.Min(0.98f, displayedProgress + Scaled(58f) / length));
+                directionArrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg - 90f);
             }
             if (handOpacity != null)
                 handOpacity.alpha = Mathf.MoveTowards(handOpacity.alpha, tracing ? 0.8f : 1f, Time.unscaledDeltaTime * 8f);
         }
     }
 }
-
-
-
-
-
-
-

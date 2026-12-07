@@ -13,6 +13,9 @@ namespace WeDraw.Mode4
         {
             public Vector2 start;
             public Vector2 end;
+            public Vector2[] points;
+            public bool liftBefore;
+            public string instruction;
         }
 
         [SerializeField] Stroke[] strokes =
@@ -26,6 +29,10 @@ namespace WeDraw.Mode4
         [SerializeField] Texture2D strokeMasks;
         [SerializeField] Color inkColor = new Color32(72, 192, 158, 255);
 
+        [SerializeField] string letter = "A";
+        [SerializeField] bool useAuthoredStrokeRules;
+        [SerializeField] bool useProgressTexture;
+
         readonly List<Vector2> visiblePolygon = new List<Vector2>(5);
         int currentStroke;
         float progress;
@@ -33,8 +40,95 @@ namespace WeDraw.Mode4
         public override Texture mainTexture => strokeMasks != null ? strokeMasks : Texture2D.whiteTexture;
         public int StrokeCount => strokes.Length;
 
-        public Vector2 GetStart(int index) => ToLocal(strokes[index].start);
-        public Vector2 GetEnd(int index) => ToLocal(strokes[index].end);
+        public string Letter => letter;
+        public void ApplyLesson(AlphabetLesson lesson)
+        {
+            strokes = lesson.strokes;
+            strokeMasks = lesson.strokeMasks;
+            inkColor = lesson.inkColor;
+            letter = lesson.letter;
+            useAuthoredStrokeRules = true;
+            useProgressTexture = lesson.useProgressTexture;
+            material = lesson.inkMaterial;
+            currentStroke = 0;
+            progress = 0f;
+            SetAllDirty();
+        }
+
+        public bool RequiresLiftBefore(int index) => useAuthoredStrokeRules ? strokes[index].liftBefore : index == 2;
+        public string GetInstruction(int index)
+        {
+            if (!string.IsNullOrEmpty(strokes[index].instruction)) return strokes[index].instruction;
+            return index == 0 ? "Trace up" : index == 1 ? "Trace down" : "Trace across";
+        }
+
+        int PointCount(int index) => strokes[index].points != null && strokes[index].points.Length >= 2 ? strokes[index].points.Length : 2;
+        Vector2 NormalizedPoint(int index, int point)
+        {
+            Vector2[] path = strokes[index].points;
+            if (path != null && path.Length >= 2) return path[point];
+            return point == 0 ? strokes[index].start : strokes[index].end;
+        }
+        public Vector2 GetStart(int index) => ToLocal(NormalizedPoint(index, 0));
+        public Vector2 GetEnd(int index) => ToLocal(NormalizedPoint(index, PointCount(index) - 1));
+
+        public float GetStrokeLength(int index)
+        {
+            Rect area = rectTransform.rect;
+            float length = 0f;
+            for (int i = 1; i < PointCount(index); i++)
+                length += Vector2.Scale(NormalizedPoint(index, i) - NormalizedPoint(index, i - 1), area.size).magnitude;
+            return length;
+        }
+
+        public Vector2 GetPointAt(int index, float amount)
+        {
+            float remaining = GetStrokeLength(index) * Mathf.Clamp01(amount);
+            Rect area = rectTransform.rect;
+            for (int i = 1; i < PointCount(index); i++)
+            {
+                Vector2 start = area.min + Vector2.Scale(NormalizedPoint(index, i - 1), area.size);
+                Vector2 end = area.min + Vector2.Scale(NormalizedPoint(index, i), area.size);
+                float length = Vector2.Distance(start, end);
+                if (remaining <= length) return Vector2.Lerp(start, end, length > 0f ? remaining / length : 0f);
+                remaining -= length;
+            }
+            return GetEnd(index);
+        }
+
+        public void ProjectPoint(int index, Vector2 position, out float amount, out float distance)
+        {
+            Rect area = rectTransform.rect;
+            float total = 0f;
+            float nearestArc = 0f;
+            float best = float.MaxValue;
+            for (int i = 1; i < PointCount(index); i++)
+            {
+                Vector2 start = area.min + Vector2.Scale(NormalizedPoint(index, i - 1), area.size);
+                Vector2 direction = Vector2.Scale(NormalizedPoint(index, i) - NormalizedPoint(index, i - 1), area.size);
+                float length = direction.magnitude;
+                if (length < 0.0001f) continue;
+                float t = Mathf.Clamp01(Vector2.Dot(position - start, direction) / direction.sqrMagnitude);
+                float squared = (position - start - direction * t).sqrMagnitude;
+                if (squared < best) { best = squared; nearestArc = total + t * length; }
+                total += length;
+            }
+            amount = total > 0f ? nearestArc / total : 0f;
+            distance = Mathf.Sqrt(best);
+        }
+
+        public bool IsMovementOnPath(int index, float fromProgress, Vector2 position, float tolerance)
+        {
+            if (PointCount(index) == 2) return true;
+            Vector2 from = GetPointAt(index, fromProgress);
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(from, position) / 18f));
+            for (int i = 1; i < steps; i++)
+            {
+                ProjectPoint(index, Vector2.Lerp(from, position, (float)i / steps), out _, out float distance);
+                if (distance > tolerance) return false;
+            }
+            return true;
+        }
 
         public void SetProgress(int strokeIndex, float strokeProgress)
         {
@@ -65,13 +159,17 @@ namespace WeDraw.Mode4
                 float amount = finished || i < currentStroke ? 1f : i == currentStroke ? progress : 0f;
                 if (amount <= 0f) continue;
 
-                BuildVisiblePolygon(area, i, amount);
+                BuildVisiblePolygon(area, i, useProgressTexture ? 1f : amount);
                 int first = mesh.currentVertCount;
                 foreach (Vector2 point in visiblePolygon)
                 {
                     Vector2 normalized = (point - area.min) / area.size;
                     Vector2 uv = new Vector2(normalized.x, (normalized.y + i) / (strokes.Length + 1));
-                    mesh.AddVert(point, inkColor, uv);
+                    UIVertex vertex = UIVertex.simpleVert;
+                    vertex.position = point;
+                    vertex.color = inkColor;
+                    vertex.uv0 = new Vector4(uv.x, uv.y, useProgressTexture ? amount : 1f, 0f);
+                    mesh.AddVert(vertex);
                 }
                 for (int vertex = 1; vertex < visiblePolygon.Count - 1; vertex++)
                     mesh.AddTriangle(first, first + vertex, first + vertex + 1);
@@ -120,6 +218,8 @@ namespace WeDraw.Mode4
         }
     }
 }
+
+
 
 
 

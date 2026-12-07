@@ -1,0 +1,14 @@
+./.agents/rules/shared-project-memory.md
+./.ai/DECISIONS.md
+./.ai/MAP.md
+./.ai/PROJECT.md
+./.ai/README.md
+./.ai/STATE.md
+./.ai/TASK.md
+./AGENTS.md
+./CLAUDE.md
+./README_AI_MEMORY.md
+./VERSION.txt
+./tools/ai-memory-status.ps1
+./tools/ai-memory-status.sh
+./FILE_MANIFEST.txt

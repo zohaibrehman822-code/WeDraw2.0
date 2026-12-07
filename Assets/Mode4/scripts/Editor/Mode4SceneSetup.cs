@@ -23,6 +23,11 @@ namespace WeDraw.Mode4.Editor
         [MenuItem("WeDraw/Mode4/Create or Update A Tracing Screen")]
         public static void Build()
         {
+            if (Mode4SharedPanelSetup.IsConfigured)
+            {
+                Mode4SharedPanelSetup.Build();
+                return;
+            }
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new System.InvalidOperationException("Create the tracing UI in edit mode.");
             Scene scene = SceneManager.GetActiveScene();
