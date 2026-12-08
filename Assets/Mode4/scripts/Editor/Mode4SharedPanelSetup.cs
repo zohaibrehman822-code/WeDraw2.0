@@ -69,6 +69,7 @@ namespace WeDraw.Mode4.Editor
             var graphic = board.GetComponentInChildren<AlphabetTraceGraphic>(true);
             var reward = board.GetComponent<AlphabetCompletionReward>();
             if (reward == null) throw new InvalidOperationException("Author the existing apple reward before migration.");
+            ConfigureBalloons(board, reward);
             var shared = board.GetComponent<AlphabetLessonPanel>();
             if (shared == null) shared = board.AddComponent<AlphabetLessonPanel>();
             var sharedData = new SerializedObject(shared);
@@ -152,6 +153,54 @@ namespace WeDraw.Mode4.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Selection.activeObject = lessons[0];
+        }
+
+        static void ConfigureBalloons(GameObject board, AlphabetCompletionReward reward)
+        {
+            Sprite sprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Mode4/sprites/Objects/Ballon.png").OfType<Sprite>().FirstOrDefault();
+            if (sprite == null) throw new InvalidOperationException("Missing balloon sprite at Assets/Mode4/sprites/Objects/Ballon.png");
+            Transform existing = board.transform.Find("CelebrationBalloons");
+            var area = existing != null ? (RectTransform)existing :
+                (RectTransform)new GameObject("CelebrationBalloons", typeof(RectTransform)).transform;
+            area.SetParent(board.transform, false);
+            area.anchorMin = Vector2.zero;
+            area.anchorMax = Vector2.one;
+            area.pivot = new Vector2(0.5f, 0.5f);
+            area.anchoredPosition = area.sizeDelta = Vector2.zero;
+            area.SetAsLastSibling();
+            var group = area.GetComponent<CanvasGroup>();
+            if (group == null) group = area.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+            group.interactable = false;
+            var balloons = new UnityEngine.Object[5];
+            for (int i = 0; i < balloons.Length; i++)
+            {
+                Transform old = area.Find("Balloon" + (i + 1));
+                var rect = old != null ? (RectTransform)old :
+                    (RectTransform)new GameObject("Balloon" + (i + 1), typeof(RectTransform)).transform;
+                rect.SetParent(area, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = new Vector2(95f, 164f) * (i % 2 == 0 ? 1f : 0.88f);
+                rect.anchoredPosition = Vector2.zero;
+                var image = rect.GetComponent<UnityEngine.UI.Image>();
+                if (image == null) image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
+                image.sprite = sprite;
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                rect.gameObject.SetActive(false);
+                balloons[i] = rect;
+            }
+            var celebration = board.GetComponent<AlphabetBalloonCelebration>();
+            if (celebration == null) celebration = board.AddComponent<AlphabetBalloonCelebration>();
+            var data = new SerializedObject(celebration);
+            Ref(data, "flightArea", area);
+            Refs(data, "balloons", balloons);
+            data.ApplyModifiedPropertiesWithoutUndo();
+            var rewardData = new SerializedObject(reward);
+            Ref(rewardData, "balloonCelebration", celebration);
+            rewardData.ApplyModifiedPropertiesWithoutUndo();
+            celebration.StopCelebration();
+            EditorUtility.SetDirty(celebration);
         }
 
         static void ConfigureCompletionLayout(Transform content, Transform rewardRoot, Transform objectRoot)
@@ -243,3 +292,4 @@ namespace WeDraw.Mode4.Editor
     }
 }
 #endif
+

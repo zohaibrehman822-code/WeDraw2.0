@@ -14,6 +14,9 @@
 - Assets/Mode4/scripts/AlphabetTracingController.cs: input, tutorial, transitions, reset and completion.
 - Assets/Mode4/scripts/AlphabetCompletionReward.cs: shared reward animation/content/audio and Retry/Next actions.
 - Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage when nested under the main Canvas.
+- Assets/Mode4/scripts/AlphabetBalloonCelebration.cs: five saved, non-interactive balloons floating up on each completed attempt; tuning on the shared panel.
+- .ai/BALLOONS.md: balloon setup, replay behaviour and verification.
+- AlphabetSelectionPanel retains its pre-polish hierarchy with direct A/B/C buttons. The landscape polish utility and its additional UI groups were removed at the user's request.
 - .ai/SIDE_BY_SIDE_REWARD.md: current filled-letter-left/reward-right layout, tuning and verification.
 - Assets/Mode4/scripts/Editor/Mode4AppleRewardSetup.cs: edit-mode reward authoring; preserves assigned audio clips when rerun.
 - .ai/APPLE_REWARD.md: reward Inspector setup and verification notes.

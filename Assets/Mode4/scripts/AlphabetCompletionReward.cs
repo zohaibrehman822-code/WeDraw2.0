@@ -19,6 +19,7 @@ namespace WeDraw.Mode4
         [SerializeField] UnityEngine.UI.Button appleButton;
         [SerializeField] UnityEngine.UI.Button retryButton;
         [SerializeField] UnityEngine.UI.Button nextButton;
+        [SerializeField] AlphabetBalloonCelebration balloonCelebration;
 
         [Header("Shared letter data")]
         [SerializeField] AlphabetLesson lesson;
@@ -102,6 +103,7 @@ namespace WeDraw.Mode4
             if (showing || !tracing.IsComplete || !isActiveAndEnabled) return;
             ApplyRewardContent();
             showing = true;
+            if (balloonCelebration != null) balloonCelebration.PlayCelebration();
             reveal = DOTween.Sequence().SetUpdate(true);
             foreach (RectTransform part in letterParts)
                 reveal.Insert(0f, part.DOPunchScale(Vector3.one * 0.065f, letterBounceDuration, 1, 0.35f));
@@ -175,6 +177,7 @@ namespace WeDraw.Mode4
 
         public void HideReward()
         {
+            if (balloonCelebration != null) balloonCelebration.StopCelebration();
             reveal?.Kill();
             tap?.Kill();
             idle?.Kill();

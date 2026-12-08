@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: Letter_B
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
   letter: B
-  rewardPicture: {fileID: -3919779002189068522, guid: ae966405b9127d94baff1470b929ba9a, type: 3}
-  rewardWord: 
+  rewardPicture: {fileID: 21300000, guid: ae966405b9127d94baff1470b929ba9a, type: 3}
+  rewardWord: Ball
   completionVoice: {fileID: 0}
   objectTapVoice: {fileID: 0}
   successSound: {fileID: 0}
   showAppleFace: 0
-  demoSpeed: 850
+  demoSpeed: 600
   letterSprite: {fileID: 21300000, guid: 8eb3a7098562e0f4d8606cec2e87dbce, type: 2}
   clipSprite: {fileID: 21300000, guid: e789530d2962b354a87c8e12cb45428b, type: 3}
   strokeMasks: {fileID: 2800000, guid: 84800e8c541a7994bb72c3502d63946f, type: 3}
   inkMaterial: {fileID: 2100000, guid: d0fbfcec9d37b834d801d744820d47f8, type: 2}
   useProgressTexture: 1
-  inkColor: {r: 0.28235295, g: 0.7529412, b: 0.61960787, a: 1}
+  inkColor: {r: 0, g: 0.7490196, b: 1, a: 1}
   strokes:
   - start: {x: 0.26953125, y: 0.859375}
     end: {x: 0.26953125, y: 0.12630208}

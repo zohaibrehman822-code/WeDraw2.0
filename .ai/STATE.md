@@ -1,46 +1,38 @@
 # Current Project State
 
 Memory initialized: YES
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 ## Current Goal
-- Side-by-side letter/reward completion layout is finished. Await the next request.
+- Last Mode4 landscape UI polish has been undone at the user's request. Await the next task.
 
-## Current Mode4 Setup
-- One shared Canvas/Mode4DrawingPanel in SampleScene2 loads A/B/C data from Assets/Mode4/Data/Letter_A/B/C.asset.
-- User had moved the panel under Canvas; the hierarchy is preserved and editor authoring now supports nested panels.
-- The actual filled template and ink remain visible, slide/shrink left together, and the selected reward pops on the right with stars/title/buttons.
-- Default completion letter position is (-215, 12), scale 0.72; reward position is (215, 12). Animation tuning is on AlphabetCompletionReward.
-- Reset, Next and reopening restore centered full-size tracing, hide stars and cancel reward animation/audio.
-- AlphabetBoardLayout uniformly fits the fixed 1600x900 content under its parent Canvas and expands the existing opaque backdrop to cover margins. Main Canvas settings are unchanged.
-- Approved A/B/C writing flows and thumb-only tutorials remain unchanged. Pictures/words/audio are assigned per letter asset, as described in SHARED_ALPHABET_SETUP.md.
-- A retains Apple. B/C object slots remain configurable with letter-art fallback. User's current ink colours and Rewrite label were preserved.
+## Current Setup
+- SampleScene2 is restored exactly from the pre-polish backup.
+- One shared Canvas/Mode4DrawingPanel loads A/B/C lesson assets. The earlier selection hierarchy/direct letter buttons are restored.
+- Side-by-side completion remains: actual filled letter moves to (-215, 12) at scale 0.72, with the reward on the right.
+- Five saved balloons still celebrate every completion, including after Rewrite, and cancel on navigation/reset.
+- Existing letter artwork, paths, audio assignments, object rewards and ink colours are preserved.
+- The new SelectionContent/cards styling, InstructionPlate, scale 0.66, revised reward spacing and Tap the picture prompt change are reverted.
+- Mode4LandscapeUISetup.cs and its .meta were removed; shared setup no longer calls it. Its documentation was removed from .ai.
+- No other project features, the installed skill or unrelated working-tree changes were reverted.
 
 ## Important Files
 - Assets/Scenes/SampleScene2.unity
 - Assets/Mode4/scripts/AlphabetCompletionReward.cs
-- Assets/Mode4/scripts/AlphabetBoardLayout.cs
 - Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs
+- Assets/Mode4/scripts/AlphabetBoardLayout.cs and AlphabetBalloonCelebration.cs
 - Assets/Mode4/Data/Letter_A.asset, Letter_B.asset, Letter_C.asset
-- .ai/SIDE_BY_SIDE_REWARD.md and SHARED_ALPHABET_SETUP.md
+- .ai/SHARED_ALPHABET_SETUP.md, SIDE_BY_SIDE_REWARD.md, BALLOONS.md
 
 ## Verification
-- Compiled with no new compiler errors. Actual A/B/C pointer completion passed with matched letter/ink movement and no runtime UI count change.
-- Latest A run sampled 219 no-ink tutorial frames; B 442 and C 35. Guide hand remained visible during tutorial/tracing.
-- Corrected title overlap in visual review and transparent side-margin bleed in a later wide review.
-- Reference 1920x1080, wide 2400x1080, tablet 1600x1200 and portrait 1080x1920: centered board, square letter, separated pair, in-bounds controls and full backdrop.
-- Right-hand reward tap raycast passed. Next restored centered full-size B geometry.
-- Reset during leftward movement restored geometry/opacity, cleared completion, hid stars and prevented delayed revival.
-- Final preview from actual tracing: Temp/Mode4SideBySide/final.png.
-- Original Game view/background settings restored, temporary presets removed. Play is stopped; scene saved with board and selection inactive (selection visibility restored from the pre-task scene backup).
+- Restored scene, reward controller and shared setup match their pre-polish backups by SHA256.
+- Unity recompiled and reopened SampleScene2 successfully. Scene is clean and stopped.
+- Targeted native checks confirmed no SelectionContent/InstructionPlate, one shared panel, three lesson buttons, five balloons, and original completion position/scale.
+- Final Console error query returned zero entries. Gameplay was not rerun for this undo; older ImageFill/JSON issues have not been claimed fixed.
 
-## Known Issues / Working Tree
-- Existing ImageFill missing-manager and empty JSON errors remain; no new runtime errors were observed. Earlier URP settings errors are historical.
-- Preserve unrelated modified settings, scripts and assets. No commit was requested.
-- Native Unity MCP tools were unavailable; the local HTTP MCP bridge was used successfully for this work.
-- Historical ai/ files are now under .ai; do not recreate the old directory automatically.
-
-## Exact Resume Point
-- Read this file and TASK.md, then follow the next request.
-- Reward picture/audio assignments remain on letter assets; do not duplicate panels.
-- Restore point: Temp/restore/Mode4SideBySide. Verification/captures: Temp/Mode4SideBySide.
+## Working Tree / Resume
+- Preserve earlier modified lesson assets, balloon files and unrelated recovery files; no commit was requested.
+- Do not reapply the discarded UI polish automatically, including through setup menu commands.
+- Pre-polish restore source: Temp/restore/Mode4UIPolish.
+- A safety copy of the undone polished files is in Temp/restore/Mode4UIPolishUndone.
+- Read this file and TASK.md, then follow the user's next request.

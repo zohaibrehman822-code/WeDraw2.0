@@ -11,11 +11,13 @@
 - Mode4 uses one saved Mode4DrawingPanel. A/B/C selection buttons load AlphabetLesson ScriptableObjects from Assets/Mode4/Data. Paths, artwork, masks, tutorial speed and reward/audio settings belong to those assets.
 - Editor utilities author assets and scene objects; runtime scripts update existing UI and tracing graphics.
 - Completion moves the actual filled letter left and displays its reward on the right. AlphabetBoardLayout keeps the board centered and fitted under the main Canvas without stretching its fixed-size content.
+- Each completed attempt also plays five scene-authored floating balloons, including after Rewrite. AlphabetBalloonCelebration controls flight duration/spacing/sway and cancels on navigation/reset.
 
 ## Important Constraints
 - Author all Mode4 UI in the scene/editor. Do not create UI objects at runtime.
 - Keep Mode4 scripts in Assets/Mode4/scripts and sprites in Assets/Mode4/sprites.
 - Preserve aspect ratio, letter geometry and relative alignment across screen sizes.
+- The user targets landscape phones. The last selection/tracing/reward visual redesign was reverted; do not assume its uniform selection layout is present. The earlier tracing-board fitting and existing LandscapeLeft orientation remain.
 - Keep lessons simple and forgiving for children. Ask about unspecified writing flows.
 - A completion shows the approved apple reward and keeps its Debug.Log. All letters share the reward layout; B/C use letter artwork until the user assigns object pictures/words. Optional audio clips are assigned on the letter assets.
 - Preserve asset GUIDs and existing user changes.

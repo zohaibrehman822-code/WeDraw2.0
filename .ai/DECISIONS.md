@@ -47,3 +47,15 @@
 - Move the existing template and ink together; do not spawn a duplicate letter or runtime UI.
 - Reset and lesson changes restore centered full-size tracing and cancel the transition.
 - Preserve the user's Canvas/Mode4DrawingPanel hierarchy. A local AlphabetBoardLayout fits the board without changing the main Canvas settings and covers screen margins with the existing opaque background.
+
+## D008 - Balloons on every guided completion
+- Status: Active (2026-12-08)
+- User clarified that five balloons should rise on every completed attempt, including after Rewrite, rather than being gated to the first-ever completion.
+- Use the supplied Objects/Ballon.png and saved scene images. Do not create runtime UI or persist an achievement flag.
+- Launch only from real child completion, not the thumb tutorial. Reset/Next/Back cancel flights, and balloons never block input.
+
+## D009 - Last UI polish discarded
+- Status: Reverted at user's request (2026-12-09)
+- The landscape UI redesign was undone using the pre-polish scene/scripts. Do not reapply its cards, SelectionContent, InstructionPlate, scale 0.66, prompt-copy change or authoring utility unless requested again.
+- Earlier shared lessons, side-by-side completion rewards and five-balloon celebration are retained.
+- Landscape phones and preserved sprite proportions remain user preferences for future work; the rejected implementation is not the current layout.

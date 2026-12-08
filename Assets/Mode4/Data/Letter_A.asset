@@ -19,7 +19,7 @@ MonoBehaviour:
   objectTapVoice: {fileID: 0}
   successSound: {fileID: 0}
   showAppleFace: 1
-  demoSpeed: 850
+  demoSpeed: 600
   letterSprite: {fileID: 21300000, guid: 8460375b701f75444a40865617e1c553, type: 2}
   clipSprite: {fileID: 21300000, guid: 11492081df7346a4fa8941d79c621ca2, type: 3}
   strokeMasks: {fileID: 2800000, guid: 89a6d55c9e33995468d8fa895c771174, type: 3}
