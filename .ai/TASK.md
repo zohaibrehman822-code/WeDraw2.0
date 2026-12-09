@@ -4,19 +4,25 @@ Status: COMPLETE
 Last updated: 2026-12-09
 
 ## Objective
-Undo only the immediately preceding Mode4 landscape UI polish and update project memory.
+Use Canvas GuideMode Drawing Panel/Mode4DrawingPanel for guided lessons, preserving the user's BG/two decorations and earlier board/reward/balloon design.
 
-## Completed
-- Restored SampleScene2.unity, AlphabetCompletionReward.cs and Mode4SharedPanelSetup.cs from pre-polish backups.
-- Removed the new Mode4LandscapeUISetup.cs/.meta and obsolete polish documentation.
-- Removed stale active-polish instructions from memory and recorded the user's rejection.
-- Preserved previous shared-panel, side-by-side reward, balloon work, lesson asset edits and unrelated changes.
+## Result
+- Moved original board contents and components, remapped scene/button references, removed old duplicate panel.
+- Centered uniform board fitting, aspect-preserved artwork, corner-anchored user decorations, guide Canvas sorting fixed.
+- Shared authoring commands now use the new canonical panel and BG.
+- No runtime UI creation, lesson data/audio changes, or rejected selection redesign.
 
 ## Verification
-- All three restored files match backup hashes.
-- Unity recompiled and reloaded the restored scene; no Console errors in final query.
-- Targeted native checks: original selection hierarchy, no polish-only objects, one shared panel, three lesson buttons, five balloons, completion target (-215, 12), scale 0.72; scene clean.
-- No broad gameplay tests or Git reset/commit were performed.
+- A/B/C open the shared target; C completion/reward tap/Choose/A reopen/Rewrite/Close passed.
+- Landscape 2560x1440, 1280x720 and 2340x1080 layout checks passed; reward/native button hits checked at small/wide sizes.
+- Rebuilding shared setup preserves one panel and original user art IDs. Scene saved; Play stopped; preview settings restored.
+- Existing ImageFill missing-manager error remains outside scope. No hardware/build verification.
+
+## Relevant Files
+- Assets/Scenes/SampleScene2.unity
+- Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs
+- Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs
+- Restore: Temp/restore/Mode4GuideCanvas; checks/captures: Temp/Mode4GuideCanvas.
 
 ## Next Action
-Await the next request. Do not reapply the discarded UI redesign unless asked.
+Await user review. Keep canonical panel and user decorations; do not reapply discarded selection polish.

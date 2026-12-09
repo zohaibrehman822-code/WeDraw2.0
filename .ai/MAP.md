@@ -7,13 +7,13 @@
 - .ai/MEMORY.md and TASKS.md: historical detail, loaded selectively.
 
 ## Mode4 Alphabet Lessons
-- Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Mode4DrawingPanel. Separate B/C panels were removed.
+- Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old main-Canvas/B/C panels were removed.
 - Assets/Mode4/Data/Letter_A.asset, Letter_B.asset, Letter_C.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
 - Assets/Mode4/scripts/AlphabetLesson.cs: letter data schema.
 - Assets/Mode4/scripts/AlphabetLessonPanel.cs and AlphabetLessonButton.cs: data loading, shared navigation and selection bindings.
 - Assets/Mode4/scripts/AlphabetTracingController.cs: input, tutorial, transitions, reset and completion.
 - Assets/Mode4/scripts/AlphabetCompletionReward.cs: shared reward animation/content/audio and Retry/Next actions.
-- Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage when nested under the main Canvas.
+- Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage under the GuideMode Canvas.
 - Assets/Mode4/scripts/AlphabetBalloonCelebration.cs: five saved, non-interactive balloons floating up on each completed attempt; tuning on the shared panel.
 - .ai/BALLOONS.md: balloon setup, replay behaviour and verification.
 - AlphabetSelectionPanel retains its pre-polish hierarchy with direct A/B/C buttons. The landscape polish utility and its additional UI groups were removed at the user's request.
@@ -40,3 +40,6 @@
 - Packages/manifest.json: package references and MCP source.
 - ProjectSettings/ProjectVersion.txt: required Unity version.
 - ProjectSettings/EditorBuildSettings.asset: build scenes; inspect before a build.
+
+- Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs: edit-mode migration into user Canvas, canonical lookup and aspect/anchor/sorting layout.
+

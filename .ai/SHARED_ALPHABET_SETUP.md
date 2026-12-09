@@ -3,7 +3,7 @@
 Scene: Assets/Scenes/SampleScene2.unity.
 There is one Mode4DrawingPanel for all letters. Selection buttons load letter data into it.
 
-Current layout update (2026-12-08): the panel is nested at Canvas/Mode4DrawingPanel. On completion the actual filled letter moves left and the reward appears on the right. AlphabetBoardLayout preserves centering/scaling and full background coverage under that parent Canvas. See SIDE_BY_SIDE_REWARD.md for details.
+Current layout update (2026-12-09): the panel is nested at Canvas GuideMode Drawing Panel/Mode4DrawingPanel. The old main-Canvas panel was removed; the user BG and two corner decorations are preserved. On completion the actual filled letter moves left and the reward appears on the right. AlphabetBoardLayout preserves centering/scaling and full background coverage under that parent Canvas. See SIDE_BY_SIDE_REWARD.md for details.
 
 ## Where to drag pictures and sounds
 1. In Project, open Assets/Mode4/Data.
@@ -17,7 +17,7 @@ Current layout update (2026-12-08): the panel is nested at Canvas/Mode4DrawingPa
 4. Show Apple Face adds the saved face overlay to the supplied plain apple. Disable it for other objects or artwork that already has a face.
 5. Demo Speed controls this letter's opening thumb speed.
 
-A keeps its Apple picture and word. B/C reward picture, word and audio fields are intentionally empty until you supply them. Without a picture, the shared reward celebrates using the letter itself and a You wrote B/C title. Empty audio slots play nothing.
+A keeps its Apple picture and word. B currently has a Ball picture/word; C has a cat picture with an empty word. All audio slots are currently empty; preserve user assignments. Without a picture, the shared reward celebrates using the letter itself and a You wrote B/C title. Empty audio slots play nothing.
 
 Assign clips to the letter assets, not the scene AudioSources. Voice and effect sources are already wired on the shared board.
 
@@ -48,3 +48,4 @@ Assign clips to the letter assets, not the scene AudioSources. Voice and effect 
 - Repeating setup preserved data assets and produced one tracing root/controller with correct button bindings. A's pre-existing selection-hide callback was retained.
 - Existing ImageFill missing-manager, empty JSON and URP settings errors remain outside this work; no new compiler errors observed.
 - Game view/background settings restored, temporary presets removed, Play stopped, scene saved inactive.
+

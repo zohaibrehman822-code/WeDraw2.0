@@ -37,7 +37,7 @@
 - Status: Active
 - User requested one saved tracing panel for all letters. The separate B/C scene panels are removed.
 - AlphabetLesson assets hold per-letter sprites, masks, paths/lifts, demo speed, reward picture/word and audio clips.
-- A retains Apple. B/C reward content is user-configurable and intentionally empty; the reward falls back to the selected letter until supplied.
+- A retains Apple. B/C reward content is user-configurable; preserve assigned pictures/words. Missing pictures fall back to the selected letter.
 - Selection and Next load data into the same scene objects. Last-letter Next returns to selection.
 - Existing authoring commands must not recreate duplicate letter panels after migration.
 
@@ -46,7 +46,7 @@
 - Keep the child's filled letter visible, move it to the left and pop the selected reward on the right.
 - Move the existing template and ink together; do not spawn a duplicate letter or runtime UI.
 - Reset and lesson changes restore centered full-size tracing and cancel the transition.
-- Preserve the user's Canvas/Mode4DrawingPanel hierarchy. A local AlphabetBoardLayout fits the board without changing the main Canvas settings and covers screen margins with the existing opaque background.
+- Use the user's Canvas GuideMode Drawing Panel/Mode4DrawingPanel hierarchy (migrated 2026-12-09). A local AlphabetBoardLayout fits the board without changing the main Canvas settings and covers screen margins with the existing opaque background.
 
 ## D008 - Balloons on every guided completion
 - Status: Active (2026-12-08)
@@ -59,3 +59,10 @@
 - The landscape UI redesign was undone using the pre-polish scene/scripts. Do not reapply its cards, SelectionContent, InstructionPlate, scale 0.66, prompt-copy change or authoring utility unless requested again.
 - Earlier shared lessons, side-by-side completion rewards and five-balloon celebration are retained.
 - Landscape phones and preserved sprite proportions remain user preferences for future work; the rejected implementation is not the current layout.
+
+## D010 - User-authored GuideMode Canvas
+- Status: Active (2026-12-09)
+- Use Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Move original board contents and remap references; remove the old Canvas/Mode4DrawingPanel.
+- Preserve the user's BG/decorations, reference resolution and original board styling. Center/fit uniformly, anchor corner art, preserve sprite aspect, and render guide Canvas above main-menu input.
+- Landscape phone layouts preserve relative alignment; content scales uniformly rather than retaining fixed physical pixel positions.
+

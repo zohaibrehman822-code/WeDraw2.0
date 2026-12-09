@@ -26,7 +26,7 @@ namespace WeDraw.Mode4.Editor
                 throw new InvalidOperationException("Open SampleScene2 first.");
             var roots = scene.GetRootGameObjects();
             var sceneTransforms = roots.SelectMany(g => g.GetComponentsInChildren<Transform>(true)).ToArray();
-            GameObject board = sceneTransforms.First(t => t.name == "Mode4DrawingPanel").gameObject;
+            GameObject board = Mode4GuideCanvasSetup.FindBoard(scene);
             var legacyPanels = new[] { "Mode4DrawingPanelB", "Mode4DrawingPanelC" }
                 .Select(n => sceneTransforms.FirstOrDefault(t => t.name == n))
                 .Where(t => t != null).Select(t => t.gameObject).ToArray();
@@ -56,7 +56,7 @@ namespace WeDraw.Mode4.Editor
             boardRect.sizeDelta = new Vector2(1600f, 900f);
             var boardLayout = board.GetComponent<AlphabetBoardLayout>();
             if (boardLayout == null) boardLayout = board.AddComponent<AlphabetBoardLayout>();
-            var background = board.transform.Find("Background").GetComponent<UnityEngine.UI.Image>();
+            var background = (board.transform.Find("BG") ?? board.transform.Find("Background")).GetComponent<UnityEngine.UI.Image>();
             var backgroundFit = background.GetComponent<UnityEngine.UI.AspectRatioFitter>();
             if (backgroundFit != null) backgroundFit.enabled = false;
             background.rectTransform.anchorMin = background.rectTransform.anchorMax = background.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -145,6 +145,7 @@ namespace WeDraw.Mode4.Editor
             tracing.SetDemoSpeed(lessons[0].demoSpeed);
             reward.ConfigureLesson(lessons[0], shared);
             tracing.ResetTracing();
+            Mode4GuideCanvasSetup.ApplyLayout(board);
             EditorUtility.SetDirty(shared);
             EditorUtility.SetDirty(tracing);
             EditorUtility.SetDirty(graphic);
