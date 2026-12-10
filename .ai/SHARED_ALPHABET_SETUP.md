@@ -7,7 +7,7 @@ Current layout update (2026-12-09): the panel is nested at Canvas GuideMode Draw
 
 ## Where to drag pictures and sounds
 1. In Project, open Assets/Mode4/Data.
-2. Select Letter_A.asset, Letter_B.asset or Letter_C.asset.
+2. Select Letter_A.asset through Letter_F.asset.
 3. In the Inspector, use Reward - drag and drop here:
    - Reward Picture: the reward object sprite.
    - Reward Word: its name, for example Apple. Used for the title and tap prompt.
@@ -25,7 +25,7 @@ Assign clips to the letter assets, not the scene AudioSources. Voice and effect 
 - Mode4DrawingPanel has AlphabetLessonPanel and AlphabetCompletionReward.
 - Content/LetterClip/TracingSurface has the shared tracing controller and graphic.
 - Content/CompletionReward contains the saved generic reward layout and RewardObject image.
-- A/B/C selection buttons have AlphabetLessonButton, with Panel and Lesson assigned.
+- A-F selection buttons have AlphabetLessonButton, with Panel and Lesson assigned.
 - AlphabetLessonPanel's Lessons list determines Next order. After the final lesson, Choose a letter returns to selection.
 - To add another letter later, provide its tracing data asset, assign it to a saved selection button, and include it in Lessons for Next navigation. Changing only a letter sprite cannot create its tracing path/masks.
 
@@ -48,4 +48,9 @@ Assign clips to the letter assets, not the scene AudioSources. Voice and effect 
 - Repeating setup preserved data assets and produced one tracing root/controller with correct button bindings. A's pre-existing selection-hide callback was retained.
 - Existing ImageFill missing-manager, empty JSON and URP settings errors remain outside this work; no new compiler errors observed.
 - Game view/background settings restored, temporary presets removed, Play stopped, scene saved inactive.
+
+
+## D/E/F extension (2026-12-09)
+- Six saved selection buttons now load A-F on the same board, with D Duck/E Egg/F Fish rewards. Sounds remain empty for these lessons.
+- E uses four saved progress indicators. See DEF_LESSONS.md for approved stroke/lift order, authoring and current verification.
 

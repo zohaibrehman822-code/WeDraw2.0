@@ -4,35 +4,39 @@ Memory initialized: YES
 Last updated: 2026-12-09
 
 ## Current Goal
-- Completed migration to the user's GuideMode Canvas in SampleScene2.
+- Completed D/E/F guided lessons, rewards and selection buttons in SampleScene2.
 
 ## Current Setup
-- Canonical shared board: Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old Canvas/Mode4DrawingPanel deleted after reference remapping.
-- Original Content, tracing controls, rewards and five balloons moved intact. A/B/C selection opens this panel; panel saved inactive for normal menu entry, owner Canvas active.
-- User BG and both original decorative images preserved with identical object IDs/sprites; images renamed LeftCloud/RightCloud and anchored to viewport bottom corners.
-- Owner CanvasScaler reference remains 2560x1440. Guide Canvas sort 100 resolves main-menu hit blocking at order 0.
-- Original fixed 1600x900 Content uniformly fits/centers; background covers viewport; artwork preserves aspect. No runtime UI creation.
-- Original side-by-side reward remains: filled letter (-215,12), scale .72; reward on right. Five balloons on every completion; Reset/Next/Back cancel.
-- Lesson assets unchanged: A Apple, B Ball, C assigned cat image with empty reward word. Audio slots currently empty.
-- Rejected selection cards/InstructionPlate/scale .66 redesign remains discarded.
+- One canonical board: Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old main-Canvas/B/C panels remain removed.
+- Six saved A-F selection buttons in two rows, retaining earlier button artwork/fonts. Existing Canvas settings and user BG/corner decorations preserved.
+- A-F AlphabetLesson assets in Assets/Mode4/Data; all share existing thumb/input/reward/balloon controllers.
+- D: stem down, lift, top-to-bottom right curve. E: stem down, separate top/middle/bottom bars left-to-right. F: stem down, separate top/middle bars left-to-right. User approved these flows.
+- D Duck, E Egg, F Fish reward picture/word assigned from supplied artwork. Audio slots empty; Show Apple Face disabled.
+- A Apple, B Ball and C cat assignments untouched (C reward word still empty).
+- Progress masks partition each new stroke; D hole/E-F gaps stay unfilled. Four saved progress dots support E; unused dots hide for other lessons and all hide during reward.
+- Thumb-only opening tutorial, adjustable Demo Speed, no tutorial ink/rewards. No runtime UI creation or runtime code changes for D/E/F.
+- Existing side-by-side reward and five-balloon celebration run for all letters, every completion; Rewrite/navigation cancel/reset normally.
+- Guide Canvas reference 2560x1440, sorting 100; fixed Content fits uniformly and stays centered. Do not reapply discarded selection-card/InstructionPlate redesign.
 
 ## Important Files
 - Assets/Scenes/SampleScene2.unity
-- Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs: edit-mode migration, canonical board lookup and layout.
-- Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs: uses canonical board/new BG, reapplies guide layout when rebuilding.
-- Assets/Mode4/scripts/AlphabetBoardLayout.cs, AlphabetCompletionReward.cs, AlphabetBalloonCelebration.cs
-- Assets/Mode4/Data/Letter_A.asset, Letter_B.asset, Letter_C.asset
-- .ai/SHARED_ALPHABET_SETUP.md
+- Assets/Mode4/scripts/Editor/Mode4ExtendedAlphabetSetup.cs: create new D/E/F assets, reuse shared authoring; preserves existing lesson assets on rerun.
+- Assets/Mode4/scripts/Editor/Mode4AlphabetSetup.cs: D/E/F paths and derived centered sprite/mask authoring helpers, original B/C routes retained.
+- Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs: binds available A-F assets, saved selection buttons and max stroke indicators.
+- Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs: canonical board lookup/layout.
+- Assets/Mode4/Data/Letter_A.asset through Letter_F.asset
+- .ai/DEF_LESSONS.md and SHARED_ALPHABET_SETUP.md
 
 ## Verification
-- Play checks: A/B/C buttons target new board, actual C partial/full/repeated completion, reward tap, final Choose, A reopen, Rewrite reset, Close.
-- 2560x1440 tracing, 1280x720 and 2340x1080 tracing/reward layouts checked: centered geometry, aligned ink, non-stretched art, corner anchors, no text overflow, in-bounds controls and native raycasts.
-- Shared setup rebuild preserves one panel/new path and original user art IDs. Five balloon bindings point to moved saved area.
-- No new project compile errors; existing ReferenceFillImageManager missing ImageFillManager error remains unrelated. No hardware device test/build.
-- Play stopped, editor size/background restored, test presets removed, scene saved. Unity emits standard trailing spaces on empty YAML m_Name fields.
+- Actual pointer completion/lifts for D/E/F passed. Sampled opening tutorial frames showed no ink/completion/reward. Correct object/title/balloons on completion.
+- D->E->F Next, final F Choose, reward taps, F Rewrite geometry and Close passed. A/B/C selection/reset and C-to-D order checked.
+- New mask tiles are disjoint and exactly cover completed union; D hole and E/F gaps clear. Audio slots empty.
+- Selection six-button bounds/native hits checked at 2560x1440,1280x720,2340x1080. Small/wide reward controls/text meshes/centering/alignment/aspect checked; reference partial/reward captures visually reviewed.
+- Idempotent editor rebuild preserves all six lesson asset hashes, one board and six unique buttons. A/B/C assets absent from Git diff.
+- Play stopped, preview size/background restored, test presets removed; scene clean/saved, no missing scripts. Final Console query zero errors after recompile.
+- Existing ImageFill missing-manager and empty JSON errors appeared during Play; remain outside scope. No hardware/build verification.
 
 ## Resume
-- No remaining implementation steps; await user review. No commit requested.
-- Preserve new user Canvas/decorations and lesson assignments. Do not recreate the old board root.
-- Restore point including user's pre-migration Canvas: Temp/restore/Mode4GuideCanvas.
-- Verification scripts/screenshots: Temp/Mode4GuideCanvas.
+- Await user review; no commit/push requested.
+- Preserve supplied source sprites/GUIDs (initially untracked) and lesson assignments.
+- Restore point: Temp/restore/Mode4DEF. Verification scripts/captures: Temp/Mode4DEF.

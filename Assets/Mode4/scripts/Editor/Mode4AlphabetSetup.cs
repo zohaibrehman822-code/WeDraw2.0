@@ -158,8 +158,33 @@ namespace WeDraw.Mode4.Editor
             return new Vector2((point.x - 608f) / 1536f, 1f - point.y / 1536f);
         }
 
-        static Vector2[][] CreatePaths(string letter)
+        internal static Vector2[][] CreatePaths(string letter)
         {
+            if (letter == "D")
+            {
+                var curve = new List<Vector2> { new Vector2(956, 234), new Vector2(1290, 234) };
+                AppendCurve(curve, new Vector2(1680, 234), new Vector2(1800, 420), new Vector2(1800, 770));
+                AppendCurve(curve, new Vector2(1800, 1120), new Vector2(1680, 1307), new Vector2(1290, 1307));
+                curve.Add(new Vector2(956, 1307));
+                return new[] {
+                    new[] { Normalize(new Vector2(956, 234)), Normalize(new Vector2(956, 1307)) },
+                    curve.Select(Normalize).ToArray()
+                };
+            }
+            if (letter == "E" || letter == "F")
+            {
+                float x = letter == "E" ? 1095 : 1104;
+                float topY = letter == "E" ? 294 : 290;
+                float middle = letter == "E" ? 763 : 777;
+                float bottomY = letter == "E" ? 1240 : 1250;
+                var bars = new List<Vector2[]> {
+                    new[] { Normalize(new Vector2(x, topY)), Normalize(new Vector2(x, bottomY)) },
+                    new[] { Normalize(new Vector2(x, topY)), Normalize(new Vector2(1687, topY)) },
+                    new[] { Normalize(new Vector2(x, middle)), Normalize(new Vector2(1635, middle)) }
+                };
+                if (letter == "E") bars.Add(new[] { Normalize(new Vector2(x, bottomY)), Normalize(new Vector2(1687, bottomY)) });
+                return bars.ToArray();
+            }
             if (letter == "C")
             {
                 var points = new List<Vector2>();
@@ -195,7 +220,7 @@ namespace WeDraw.Mode4.Editor
             }
         }
 
-        static Sprite CenteredSprite(string letter)
+        internal static Sprite CenteredSprite(string letter)
         {
             string path = Folder + letter + "_Centered.asset";
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
@@ -208,7 +233,7 @@ namespace WeDraw.Mode4.Editor
             return sprite;
         }
 
-        static Sprite CreateMasks(string letter, Vector2[][] paths, out Texture2D atlas)
+        internal static Sprite CreateMasks(string letter, Vector2[][] paths, out Texture2D atlas)
         {
             var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             source.LoadImage(File.ReadAllBytes(Folder + letter + " (Uppercase).jpeg"));
@@ -222,6 +247,7 @@ namespace WeDraw.Mode4.Editor
                 Flood(pixels, width, size, (size - 490) * width + 1350, outside);
                 Flood(pixels, width, size, (size - 1060) * width + 1350, outside);
             }
+            if (letter == "D") Flood(pixels, width, size, (size - 770) * width + 1400, outside);
             int offset = (width - size) / 2;
             var mask = new Color32[size * size];
             for (int y = 0; y < size; y++)
@@ -253,6 +279,13 @@ namespace WeDraw.Mode4.Editor
                     if (pixel.a == 0) continue;
                     int owner = 0;
                     if (letter == "B" && sourceX + offset > 1151) owner = size - 1 - sourceY < 768 ? 1 : 2;
+                    // Keep the stem's ink out of the untraced bars/curve at each junction.
+                    if (letter == "D" && sourceX + offset > 1108) owner = 1;
+                    if ((letter == "E" || letter == "F") && sourceX + offset > (letter == "E" ? 1218 : 1240))
+                    {
+                        float imageY = size - 1 - sourceY;
+                        owner = imageY < 530 ? 1 : letter == "E" && imageY > 1000 ? 3 : 2;
+                    }
                     Vector2 point = new Vector2((x + 0.5f) / tileSize, (y + 0.5f) / tileSize);
                     byte progress = (byte)Mathf.RoundToInt(Project(paths[owner], point) * 255f);
                     atlasPixels[owner * tileArea + y * tileSize + x] = new Color32(progress, 255, 255, 255);

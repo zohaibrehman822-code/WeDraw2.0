@@ -4,25 +4,27 @@ Status: COMPLETE
 Last updated: 2026-12-09
 
 ## Objective
-Use Canvas GuideMode Drawing Panel/Mode4DrawingPanel for guided lessons, preserving the user's BG/two decorations and earlier board/reward/balloon design.
+Add D/E/F to the shared GuideMode board with selection buttons and Duck/Egg/Fish rewards. Leave sounds empty.
 
 ## Result
-- Moved original board contents and components, remapped scene/button references, removed old duplicate panel.
-- Centered uniform board fitting, aspect-preserved artwork, corner-anchored user decorations, guide Canvas sorting fixed.
-- Shared authoring commands now use the new canonical panel and BG.
-- No runtime UI creation, lesson data/audio changes, or rejected selection redesign.
-
-## Verification
-- A/B/C open the shared target; C completion/reward tap/Choose/A reopen/Rewrite/Close passed.
-- Landscape 2560x1440, 1280x720 and 2340x1080 layout checks passed; reward/native button hits checked at small/wide sizes.
-- Rebuilding shared setup preserves one panel and original user art IDs. Scene saved; Play stopped; preview settings restored.
-- Existing ImageFill missing-manager error remains outside scope. No hardware/build verification.
+- Saved Letter_D/E/F assets, centered sprite assets, trace masks and isolated progress atlases derived from supplied alphabet images.
+- User-approved flows: D stem then separate curve; E stem then top/middle/bottom bars; F stem then top/middle bars. All bars left-to-right.
+- Six A-F buttons in two rows using existing selection style. Fourth saved indicator supports E. Next order A-B-C-D-E-F, final F returns to selection.
+- Existing tutorial, side-by-side reward, balloons, layout/canonical Canvas reused. All UI persisted; no runtime object creation or changes to A/B/C data.
 
 ## Relevant Files
 - Assets/Scenes/SampleScene2.unity
-- Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs
-- Assets/Mode4/scripts/Editor/Mode4SharedPanelSetup.cs
-- Restore: Temp/restore/Mode4GuideCanvas; checks/captures: Temp/Mode4GuideCanvas.
+- Assets/Mode4/Data/Letter_D.asset, Letter_E.asset, Letter_F.asset
+- Assets/Mode4/scripts/Editor/Mode4ExtendedAlphabetSetup.cs, Mode4AlphabetSetup.cs, Mode4SharedPanelSetup.cs
+- .ai/DEF_LESSONS.md
+
+## Verification
+- Actual D/E/F input/lifts/completion, tutorial without ink, rewards/balloons, Next/Choose/Rewrite and A/B/C selection regression passed.
+- Native selection/reward hit bounds, text overflow and aspect/center checks at reference/small/wide landscape sizes passed.
+- Mask ownership/hole/gap checks and idempotent rebuild passed; all lesson hashes preserved. Scene saved, Play stopped, preview settings restored.
+- Existing unrelated ImageFill/empty JSON Play errors remain. No device/build test.
 
 ## Next Action
-Await user review. Keep canonical panel and user decorations; do not reapply discarded selection polish.
+Await user review. Sounds can later be assigned to Letter_D/E/F assets; keep shared Canvas and user artwork.
+
+Restore: Temp/restore/Mode4DEF. Checks/captures: Temp/Mode4DEF.

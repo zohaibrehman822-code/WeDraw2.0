@@ -33,7 +33,9 @@ namespace WeDraw.Mode4.Editor
             Transform selection = roots.SelectMany(g => g.GetComponentsInChildren<Transform>(true))
                 .First(t => t.name == "AlphabetSelectionPanel");
             if (!AssetDatabase.IsValidFolder(DataFolder)) AssetDatabase.CreateFolder("Assets/Mode4", "Data");
-            var lessons = new AlphabetLesson[3];
+            int lessonCount = 3;
+            while (lessonCount < 6 && AssetDatabase.LoadAssetAtPath<AlphabetLesson>(DataFolder + "/Letter_" + (char)('A' + lessonCount) + ".asset") != null) lessonCount++;
+            var lessons = new AlphabetLesson[lessonCount];
             for (int i = 0; i < lessons.Length; i++)
             {
                 string letter = ((char)('A' + i)).ToString();
@@ -100,9 +102,28 @@ namespace WeDraw.Mode4.Editor
                 .Select(n => (UnityEngine.Object)objectRoot.Find(n).gameObject).ToArray());
             rewardData.ApplyModifiedPropertiesWithoutUndo();
 
+            ConfigureStrokeIndicators(content, tracing, reward, lessons.Max(l => l.strokes.Length));
+
             for (int i = 0; i < lessons.Length; i++)
             {
+                if (selection.Find(lessons[i].letter + "-Button") == null)
+                {
+                    var copy = UnityEngine.Object.Instantiate(selection.Find("A-Button").gameObject, selection);
+                    copy.name = lessons[i].letter + "-Button";
+                    var copyButton = copy.GetComponent<UnityEngine.UI.Button>();
+                    for (int p = copyButton.onClick.GetPersistentEventCount() - 1; p >= 0; p--)
+                        UnityEventTools.RemovePersistentListener(copyButton.onClick, p);
+                }
                 var button = selection.Find(lessons[i].letter + "-Button").GetComponent<UnityEngine.UI.Button>();
+                if (lessons.Length > 3)
+                {
+                    var rect = (RectTransform)button.transform;
+                    rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * 0.5f;
+                    rect.anchoredPosition = new Vector2((i % 3 - 1) * 185f, i < 3 ? 65f : -85f);
+                    rect.sizeDelta = new Vector2(150f, 120f);
+                    rect.localScale = Vector3.one;
+                    button.GetComponentInChildren<TMPro.TMP_Text>(true).text = lessons[i].letter;
+                }
                 var entry = button.GetComponent<AlphabetLessonButton>();
                 if (entry == null) entry = button.gameObject.AddComponent<AlphabetLessonButton>();
                 var entryData = new SerializedObject(entry);
@@ -154,6 +175,30 @@ namespace WeDraw.Mode4.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Selection.activeObject = lessons[0];
+        }
+
+        static void ConfigureStrokeIndicators(Transform content, AlphabetTracingController tracing,
+            AlphabetCompletionReward reward, int count)
+        {
+            count = Mathf.Max(3, count);
+            var indicators = new UnityEngine.Object[count];
+            for (int i = 0; i < count; i++)
+            {
+                var dot = content.Find("Stroke" + (i + 1));
+                if (dot == null)
+                {
+                    dot = UnityEngine.Object.Instantiate(content.Find("Stroke1").gameObject, content).transform;
+                    dot.name = "Stroke" + (i + 1);
+                }
+                indicators[i] = dot.GetComponent<UnityEngine.UI.Image>();
+            }
+            var tracingData = new SerializedObject(tracing);
+            Refs(tracingData, "strokeIndicators", indicators);
+            tracingData.ApplyModifiedPropertiesWithoutUndo();
+            var rewardData = new SerializedObject(reward);
+            Refs(rewardData, "tracingDetails", new[] { (UnityEngine.Object)content.Find("Instruction").gameObject }
+                .Concat(indicators.Select(o => (UnityEngine.Object)((Component)o).gameObject)).ToArray());
+            rewardData.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static void ConfigureBalloons(GameObject board, AlphabetCompletionReward reward)

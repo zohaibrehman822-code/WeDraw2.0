@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7128d8915b6920b47a70dcfd50bf2522, type: 3}
+  m_Name: Letter_F
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
+  letter: F
+  rewardPicture: {fileID: 8042762996496791656, guid: c53ee80c603461f4c9fab453f8b05604, type: 3}
+  rewardWord: Fish
+  completionVoice: {fileID: 0}
+  objectTapVoice: {fileID: 0}
+  successSound: {fileID: 0}
+  showAppleFace: 0
+  demoSpeed: 850
+  letterSprite: {fileID: 21300000, guid: 3a2262bc0b0c2b64fae74826d4da87c6, type: 2}
+  clipSprite: {fileID: 21300000, guid: 9adffd9dc52cfd641b7f3b0d6a90150e, type: 3}
+  strokeMasks: {fileID: 2800000, guid: 4613c13e9f2b9cb44a73fc26bc9e751b, type: 3}
+  inkMaterial: {fileID: 2100000, guid: d0fbfcec9d37b834d801d744820d47f8, type: 2}
+  useProgressTexture: 1
+  inkColor: {r: 0.28235295, g: 0.7529412, b: 0.61960787, a: 1}
+  strokes:
+  - start: {x: 0.32291666, y: 0.81119794}
+    end: {x: 0.32291666, y: 0.18619792}
+    points:
+    - {x: 0.32291666, y: 0.81119794}
+    - {x: 0.32291666, y: 0.18619792}
+    liftBefore: 0
+    instruction: Trace down
+  - start: {x: 0.32291666, y: 0.81119794}
+    end: {x: 0.70247394, y: 0.81119794}
+    points:
+    - {x: 0.32291666, y: 0.81119794}
+    - {x: 0.70247394, y: 0.81119794}
+    liftBefore: 1
+    instruction: Trace across
+  - start: {x: 0.32291666, y: 0.49414062}
+    end: {x: 0.6686198, y: 0.49414062}
+    points:
+    - {x: 0.32291666, y: 0.49414062}
+    - {x: 0.6686198, y: 0.49414062}
+    liftBefore: 1
+    instruction: Trace across

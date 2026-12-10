@@ -8,7 +8,7 @@
 
 ## Mode4 Alphabet Lessons
 - Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old main-Canvas/B/C panels were removed.
-- Assets/Mode4/Data/Letter_A.asset, Letter_B.asset, Letter_C.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
+- Assets/Mode4/Data/Letter_A.asset through Letter_F.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
 - Assets/Mode4/scripts/AlphabetLesson.cs: letter data schema.
 - Assets/Mode4/scripts/AlphabetLessonPanel.cs and AlphabetLessonButton.cs: data loading, shared navigation and selection bindings.
 - Assets/Mode4/scripts/AlphabetTracingController.cs: input, tutorial, transitions, reset and completion.
@@ -42,4 +42,7 @@
 - ProjectSettings/EditorBuildSettings.asset: build scenes; inspect before a build.
 
 - Assets/Mode4/scripts/Editor/Mode4GuideCanvasSetup.cs: edit-mode migration into user Canvas, canonical lookup and aspect/anchor/sorting layout.
+
+
+- Assets/Mode4/scripts/Editor/Mode4ExtendedAlphabetSetup.cs: D/E/F data authoring and shared setup; .ai/DEF_LESSONS.md documents approved paths/rewards/testing.
 
