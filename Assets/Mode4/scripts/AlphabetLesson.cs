@@ -14,9 +14,9 @@ namespace WeDraw.Mode4
         public Sprite rewardPicture;
         [Tooltip("For example Apple. Leave empty to use a simple letter-complete title.")]
         public string rewardWord;
-        [Tooltip("Voice saying A for Apple, B for your chosen object, etc.")]
+        [Tooltip("Letter/word voice played after the shared celebration and replayed when the reward picture is tapped.")]
         public AudioClip completionVoice;
-        [Tooltip("Object name spoken when the reward picture is tapped.")]
+        [Tooltip("Fallback voice when Completion Voice is empty. Used for both completion and picture taps.")]
         public AudioClip objectTapVoice;
         public AudioClip successSound;
         [Tooltip("Adds the saved eyes/smile overlay to a plain apple. Disable for artwork with its own face or other objects.")]

@@ -1,3 +1,4 @@
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 
@@ -33,6 +34,8 @@ namespace WeDraw.Mode4
         [Header("Optional audio - drag clips here")]
         [SerializeField] AudioSource voiceSource;
         [SerializeField] AudioSource effectsSource;
+        [Tooltip("Plays first on every letter completion, before the letter's voice.")]
+        [SerializeField] AudioClip celebrationSound;
         [Tooltip("Voice saying A for Apple.")]
         [SerializeField, HideInInspector] AudioClip rewardVoice;
         [Tooltip("Voice saying Apple, played when the apple is tapped.")]
@@ -54,6 +57,8 @@ namespace WeDraw.Mode4
         Vector2 appleRest;
         bool initialized;
         bool showing;
+        Coroutine completionAudio;
+        bool completionAudioPlaying;
 
         public void ConfigureLesson(AlphabetLesson selected, AlphabetLessonPanel panel)
         {
@@ -103,6 +108,8 @@ namespace WeDraw.Mode4
             if (showing || !tracing.IsComplete || !isActiveAndEnabled) return;
             ApplyRewardContent();
             showing = true;
+            completionAudioPlaying = true;
+            completionAudio = StartCoroutine(PlayCompletionAudio());
             if (balloonCelebration != null) balloonCelebration.PlayCelebration();
             reveal = DOTween.Sequence().SetUpdate(true);
             foreach (RectTransform part in letterParts)
@@ -123,8 +130,6 @@ namespace WeDraw.Mode4
                     star.gameObject.SetActive(true);
                     star.localScale = Vector3.zero;
                 }
-                Play(voiceSource, lesson != null ? lesson.completionVoice : rewardVoice);
-                Play(effectsSource, lesson != null ? lesson.successSound : successSound);
             });
             float moveStart = reveal.Duration();
             foreach (RectTransform part in letterParts)
@@ -150,7 +155,8 @@ namespace WeDraw.Mode4
         {
             if (!showing || !rewardPanel.activeSelf || !rewardOpacity.interactable) return;
             if (tap != null && tap.IsActive() && tap.IsPlaying()) return;
-            Play(voiceSource, lesson != null ? lesson.objectTapVoice : appleVoice);
+            // Early taps animate without interrupting the celebration/first pronunciation.
+            if (!completionAudioPlaying) Play(voiceSource, LetterVoice);
             apple.localScale = Vector3.one;
             apple.localRotation = Quaternion.identity;
             tap = DOTween.Sequence().SetUpdate(true);
@@ -177,6 +183,9 @@ namespace WeDraw.Mode4
 
         public void HideReward()
         {
+            if (completionAudio != null) StopCoroutine(completionAudio);
+            completionAudio = null;
+            completionAudioPlaying = false;
             if (balloonCelebration != null) balloonCelebration.StopCelebration();
             reveal?.Kill();
             tap?.Kill();
@@ -217,7 +226,31 @@ namespace WeDraw.Mode4
         {
             if (source == null || clip == null) return;
             source.Stop();
-            source.PlayOneShot(clip);
+            source.clip = clip;
+            source.loop = false;
+            source.Play();
+        }
+
+        AudioClip LetterVoice => lesson != null
+            ? (lesson.completionVoice != null ? lesson.completionVoice : lesson.objectTapVoice)
+            : (rewardVoice != null ? rewardVoice : appleVoice);
+
+        IEnumerator PlayCompletionAudio()
+        {
+            AudioClip celebration = celebrationSound != null ? celebrationSound
+                : lesson != null ? lesson.successSound : successSound;
+            if (effectsSource != null && celebration != null)
+            {
+                Play(effectsSource, celebration);
+                while (effectsSource.isPlaying) yield return null;
+            }
+            if (voiceSource != null && LetterVoice != null)
+            {
+                Play(voiceSource, LetterVoice);
+                while (voiceSource.isPlaying) yield return null;
+            }
+            completionAudioPlaying = false;
+            completionAudio = null;
         }
     }
 }

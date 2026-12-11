@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7128d8915b6920b47a70dcfd50bf2522, type: 3}
+  m_Name: Letter_W
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
+  letter: W
+  rewardPicture: {fileID: 21300000, guid: 327e2c6d0ae3b3b499a5678fc529c6cd, type: 2}
+  rewardWord: Whale
+  completionVoice: {fileID: 0}
+  objectTapVoice: {fileID: 0}
+  successSound: {fileID: 0}
+  showAppleFace: 0
+  demoSpeed: 850
+  letterSprite: {fileID: 21300000, guid: de6d35d0e7c6ce94bbe6d7d4f7beabdb, type: 2}
+  clipSprite: {fileID: 21300000, guid: e2d988b5874a4e94482fbe0f0ac8a565, type: 3}
+  strokeMasks: {fileID: 2800000, guid: 6941e393f6ebcea4abdf50ca3e9ed299, type: 3}
+  inkMaterial: {fileID: 2100000, guid: d0fbfcec9d37b834d801d744820d47f8, type: 2}
+  useProgressTexture: 1
+  inkColor: {r: 0.28235295, g: 0.7529412, b: 0.61960787, a: 1}
+  strokes:
+  - start: {x: 0.13330078, y: 0.7446289}
+    end: {x: 0.8676758, y: 0.7446289}
+    points:
+    - {x: 0.13330078, y: 0.7446289}
+    - {x: 0.30810547, y: 0.24511719}
+    - {x: 0.5, y: 0.7446289}
+    - {x: 0.6923828, y: 0.24511719}
+    - {x: 0.8676758, y: 0.7446289}
+    liftBefore: 0
+    instruction: Down, up, down, up

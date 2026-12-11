@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7128d8915b6920b47a70dcfd50bf2522, type: 3}
+  m_Name: Letter_K
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
+  letter: K
+  rewardPicture: {fileID: -3527214663436888901, guid: 8c30b972c7c01f04ea3c42dca960edb6, type: 3}
+  rewardWord: Kite
+  completionVoice: {fileID: 0}
+  objectTapVoice: {fileID: 0}
+  successSound: {fileID: 0}
+  showAppleFace: 0
+  demoSpeed: 850
+  letterSprite: {fileID: 21300000, guid: 08800cd1f15e60044822d06e701bae6b, type: 2}
+  clipSprite: {fileID: 21300000, guid: 6612f75ab243c7f45a780eb1cf36e7b7, type: 3}
+  strokeMasks: {fileID: 2800000, guid: 1cf9095a856ebf04d93fff063b3a86f5, type: 3}
+  inkMaterial: {fileID: 2100000, guid: d0fbfcec9d37b834d801d744820d47f8, type: 2}
+  useProgressTexture: 1
+  inkColor: {r: 0.28235295, g: 0.7529412, b: 0.61960787, a: 1}
+  strokes:
+  - start: {x: 0.2721354, y: 0.82747394}
+    end: {x: 0.2721354, y: 0.16015625}
+    points:
+    - {x: 0.2721354, y: 0.82747394}
+    - {x: 0.2721354, y: 0.16015625}
+    liftBefore: 0
+    instruction: Trace down
+  - start: {x: 0.7207031, y: 0.82096356}
+    end: {x: 0.34635416, y: 0.42708334}
+    points:
+    - {x: 0.7207031, y: 0.82096356}
+    - {x: 0.34635416, y: 0.42708334}
+    liftBefore: 1
+    instruction: Follow the diagonal
+  - start: {x: 0.5058594, y: 0.51171875}
+    end: {x: 0.72721356, y: 0.16015625}
+    points:
+    - {x: 0.5058594, y: 0.51171875}
+    - {x: 0.72721356, y: 0.16015625}
+    liftBefore: 1
+    instruction: Follow the diagonal

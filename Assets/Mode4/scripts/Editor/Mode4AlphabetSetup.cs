@@ -160,6 +160,133 @@ namespace WeDraw.Mode4.Editor
 
         internal static Vector2[][] CreatePaths(string letter)
         {
+            if (letter == "S")
+            {
+                var curve = new List<Vector2> { new Vector2(1710, 425) };
+                AppendCurve(curve, new Vector2(1680, 125), new Vector2(1080, 100), new Vector2(1040, 440));
+                AppendCurve(curve, new Vector2(1000, 680), new Vector2(1190, 680), new Vector2(1380, 740));
+                AppendCurve(curve, new Vector2(1610, 800), new Vector2(1740, 830), new Vector2(1740, 1055));
+                AppendCurve(curve, new Vector2(1740, 1410), new Vector2(1090, 1450), new Vector2(1005, 1075));
+                return new[] { curve.Select(Normalize).ToArray() };
+            }
+            if (letter == "T")
+                return new[] {
+                    new[] { Normalize(new Vector2(1376, 272)), Normalize(new Vector2(1376, 1315)) },
+                    new[] { Normalize(new Vector2(978, 272)), Normalize(new Vector2(1795, 272)) }
+                };
+            if (letter == "U")
+            {
+                var curve = new List<Vector2> { new Vector2(1018, 285), new Vector2(1018, 880) };
+                AppendCurve(curve, new Vector2(1018, 1130), new Vector2(1120, 1260), new Vector2(1376, 1260));
+                AppendCurve(curve, new Vector2(1640, 1260), new Vector2(1734, 1130), new Vector2(1734, 880));
+                curve.Add(new Vector2(1734, 285));
+                return new[] { curve.Select(Normalize).ToArray() };
+            }
+            if (letter == "V")
+                return new[] { new[] { Normalize(new Vector2(960, 275)), Normalize(new Vector2(1376, 1290)), Normalize(new Vector2(1796, 275)) } };
+            if (letter == "W")
+                return new[] { new[] {
+                    new Vector2(625, 267), new Vector2(983, 1290), new Vector2(1376, 267), new Vector2(1770, 1290), new Vector2(2129, 267)
+                }.Select(v => new Vector2((v.x - 352f) / 2048f, 1f - (v.y + 256f) / 2048f)).ToArray() };
+            if (letter == "X")
+                return new[] {
+                    new[] { Normalize(new Vector2(1010, 270)), Normalize(new Vector2(1750, 1280)) },
+                    new[] { Normalize(new Vector2(1740, 270)), Normalize(new Vector2(978, 1280)) }
+                };
+            if (letter == "Y")
+                return new[] {
+                    new[] { Normalize(new Vector2(1010, 268)), Normalize(new Vector2(1376, 820)) },
+                    new[] { Normalize(new Vector2(1742, 268)), Normalize(new Vector2(1376, 820)), Normalize(new Vector2(1376, 1280)) }
+                };
+            if (letter == "Z")
+                return new[] { new[] {
+                    Normalize(new Vector2(1045, 292)), Normalize(new Vector2(1730, 292)), Normalize(new Vector2(1015, 1245)), Normalize(new Vector2(1780, 1245))
+                } };
+            if (letter == "M")
+                return new[] {
+                    new[] { Normalize(new Vector2(918, 275)), Normalize(new Vector2(918, 1250)) },
+                    new[] { Normalize(new Vector2(918, 275)), Normalize(new Vector2(1376, 984)), Normalize(new Vector2(1834, 275)), Normalize(new Vector2(1834, 1250)) }
+                };
+            if (letter == "N")
+                return new[] {
+                    new[] { Normalize(new Vector2(960, 265)), Normalize(new Vector2(960, 1280)) },
+                    new[] { Normalize(new Vector2(960, 265)), Normalize(new Vector2(1792, 1280)), Normalize(new Vector2(1792, 265)) }
+                };
+            if (letter == "O" || letter == "Q")
+            {
+                var oval = new List<Vector2>();
+                float radiusX = letter == "O" ? 590f : 482f;
+                float radiusY = letter == "O" ? 600f : 494f;
+                for (int i = 0; i <= 160; i++)
+                {
+                    float angle = (90f + i * 360f / 160f) * Mathf.Deg2Rad;
+                    oval.Add(Normalize(new Vector2(1376f + radiusX * Mathf.Cos(angle), 760f - radiusY * Mathf.Sin(angle))));
+                }
+                oval[oval.Count - 1] = oval[0];
+                if (letter == "O") return new[] { oval.ToArray() };
+                var tail = new List<Vector2> { new Vector2(1415, 995) };
+                AppendCurve(tail, new Vector2(1580, 1055), new Vector2(1720, 1240), new Vector2(1890, 1315));
+                return new[] { oval.ToArray(), tail.Select(Normalize).ToArray() };
+            }
+            if (letter == "P" || letter == "R")
+            {
+                bool isP = letter == "P";
+                float stem = isP ? 1059 : 990;
+                float topY = isP ? 270 : 250;
+                float middleY = isP ? 820 : 804;
+                var bowl = new List<Vector2> { new Vector2(stem, topY), new Vector2(1360, topY) };
+                AppendCurve(bowl, new Vector2(isP ? 1795 : 1830, topY), new Vector2(isP ? 1810 : 1840, middleY), new Vector2(1360, middleY));
+                bowl.Add(new Vector2(stem, middleY));
+                var strokes = new List<Vector2[]> {
+                    new[] { Normalize(new Vector2(stem, topY)), Normalize(new Vector2(stem, isP ? 1280 : 1310)) },
+                    bowl.Select(Normalize).ToArray()
+                };
+                if (!isP) strokes.Add(new[] { Normalize(new Vector2(1390, 850)), Normalize(new Vector2(1760, 1310)) });
+                return strokes.ToArray();
+            }
+            if (letter == "J")
+            {
+                var hook = new List<Vector2> { new Vector2(1600, 255), new Vector2(1600, 965) };
+                AppendCurve(hook, new Vector2(1600, 1190), new Vector2(1500, 1288), new Vector2(1330, 1288));
+                AppendCurve(hook, new Vector2(1130, 1288), new Vector2(1075, 1160), new Vector2(1075, 990));
+                return new[] {
+                    hook.Select(Normalize).ToArray(),
+                    new[] { Normalize(new Vector2(1315, 255)), Normalize(new Vector2(1810, 255)) }
+                };
+            }
+            if (letter == "K")
+                return new[] {
+                    new[] { Normalize(new Vector2(1026, 265)), Normalize(new Vector2(1026, 1290)) },
+                    new[] { Normalize(new Vector2(1715, 275)), Normalize(new Vector2(1140, 880)) },
+                    new[] { Normalize(new Vector2(1385, 750)), Normalize(new Vector2(1725, 1290)) }
+                };
+            if (letter == "L")
+                return new[] { new[] {
+                    Normalize(new Vector2(1154, 287)), Normalize(new Vector2(1154, 1242)),
+                    Normalize(new Vector2(1634, 1242))
+                } };
+            if (letter == "G")
+            {
+                var curve = new List<Vector2> { new Vector2(1770, 400) };
+                AppendCurve(curve, new Vector2(1650, 220), new Vector2(1370, 170), new Vector2(1180, 285));
+                AppendCurve(curve, new Vector2(1010, 365), new Vector2(950, 545), new Vector2(950, 770));
+                AppendCurve(curve, new Vector2(950, 1080), new Vector2(1110, 1310), new Vector2(1376, 1310));
+                AppendCurve(curve, new Vector2(1660, 1310), new Vector2(1800, 1100), new Vector2(1800, 770));
+                curve.Add(new Vector2(1465, 770));
+                return new[] { curve.Select(Normalize).ToArray() };
+            }
+            if (letter == "H")
+                return new[] {
+                    new[] { Normalize(new Vector2(934, 235)), Normalize(new Vector2(934, 1310)) },
+                    new[] { Normalize(new Vector2(1818, 235)), Normalize(new Vector2(1818, 1310)) },
+                    new[] { Normalize(new Vector2(934, 768)), Normalize(new Vector2(1818, 768)) }
+                };
+            if (letter == "I")
+                return new[] {
+                    new[] { Normalize(new Vector2(1376, 262)), Normalize(new Vector2(1376, 1260)) },
+                    new[] { Normalize(new Vector2(1090, 262)), Normalize(new Vector2(1660, 262)) },
+                    new[] { Normalize(new Vector2(1090, 1260)), Normalize(new Vector2(1660, 1260)) }
+                };
             if (letter == "D")
             {
                 var curve = new List<Vector2> { new Vector2(956, 234), new Vector2(1290, 234) };
@@ -225,7 +352,7 @@ namespace WeDraw.Mode4.Editor
             string path = Folder + letter + "_Centered.asset";
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
             if (sprite != null) return sprite;
-            Texture2D source = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + letter + " (Uppercase).jpeg");
+            Texture2D source = letter == "W" ? WideTemplate() : AssetDatabase.LoadAssetAtPath<Texture2D>(SourcePath(letter));
             sprite = Sprite.Create(source, new Rect((source.width - source.height) * 0.5f, 0, source.height, source.height),
                 new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect);
             sprite.name = letter + "_Centered";
@@ -236,24 +363,30 @@ namespace WeDraw.Mode4.Editor
         internal static Sprite CreateMasks(string letter, Vector2[][] paths, out Texture2D atlas)
         {
             var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            source.LoadImage(File.ReadAllBytes(Folder + letter + " (Uppercase).jpeg"));
+            source.LoadImage(File.ReadAllBytes(SourcePath(letter)));
             Color32[] pixels = source.GetPixels32();
             int width = source.width;
-            int size = source.height;
+            int height = source.height;
+            int size = letter == "W" ? 2048 : height;
+            int verticalPadding = (size - height) / 2;
             var outside = new bool[pixels.Length];
-            Flood(pixels, width, size, 0, outside);
+            Flood(pixels, width, height, 0, outside);
             if (letter == "B")
             {
                 Flood(pixels, width, size, (size - 490) * width + 1350, outside);
                 Flood(pixels, width, size, (size - 1060) * width + 1350, outside);
             }
             if (letter == "D") Flood(pixels, width, size, (size - 770) * width + 1400, outside);
+            if (letter == "O" || letter == "Q") Flood(pixels, width, size, (size - 700) * width + 1376, outside);
+            if (letter == "P" || letter == "R") Flood(pixels, width, size, (size - 530) * width + 1340, outside);
             int offset = (width - size) / 2;
             var mask = new Color32[size * size];
             for (int y = 0; y < size; y++)
                 for (int x = 0; x < size; x++)
                 {
-                    int sourceIndex = y * width + x + offset;
+                    int sourceY = y - verticalPadding;
+                    if (sourceY < 0 || sourceY >= height) continue;
+                    int sourceIndex = sourceY * width + x + offset;
                     byte alpha = outside[sourceIndex] || pixels[sourceIndex].r < 245 ? (byte)0 : (byte)255;
                     mask[y * size + x] = new Color32(255, 255, 255, alpha);
                 }
@@ -286,7 +419,25 @@ namespace WeDraw.Mode4.Editor
                         float imageY = size - 1 - sourceY;
                         owner = imageY < 530 ? 1 : letter == "E" && imageY > 1000 ? 3 : 2;
                     }
+                    if (letter == "H") owner = sourceX + offset < 1093 ? 0 : sourceX + offset > 1660 ? 1 : 2;
+                    if (letter == "I")
+                    {
+                        int imageY = size - 1 - sourceY;
+                        owner = imageY < 370 ? 1 : imageY > 1150 ? 2 : 0;
+                    }
+                    if (letter == "J") owner = size - 1 - sourceY < 370 ? 1 : 0;
+                    if (letter == "M" && sourceX + offset > 1032) owner = 1;
+                    if (letter == "N" && sourceX + offset > 1074) owner = 1;
+                    if (letter == "P" && sourceX + offset > 1187) owner = 1;
+                    if (letter == "T") owner = size - 1 - sourceY < 397 ? 1 : 0;
                     Vector2 point = new Vector2((x + 0.5f) / tileSize, (y + 0.5f) / tileSize);
+                    if (letter == "K" && sourceX + offset > 1155)
+                        owner = DistanceToStraightStrokeSquared(paths[1], point) <= DistanceToStraightStrokeSquared(paths[2], point) ? 1 : 2;
+                    if (letter == "Q") owner = DistanceToStrokeSquared(paths[1], point) < DistanceToStrokeSquared(paths[0], point) ? 1 : 0;
+                    if (letter == "R" && sourceX + offset > 1117)
+                        owner = DistanceToStrokeSquared(paths[2], point) < DistanceToStrokeSquared(paths[1], point) ? 2 : 1;
+                    if (letter == "X" || letter == "Y")
+                        owner = DistanceToStrokeSquared(paths[1], point) < DistanceToStrokeSquared(paths[0], point) ? 1 : 0;
                     byte progress = (byte)Mathf.RoundToInt(Project(paths[owner], point) * 255f);
                     atlasPixels[owner * tileArea + y * tileSize + x] = new Color32(progress, 255, 255, 255);
                     atlasPixels[paths.Length * tileArea + y * tileSize + x] = new Color32(0, 255, 255, 255);
@@ -301,6 +452,53 @@ namespace WeDraw.Mode4.Editor
             Import(atlasPath, false);
             atlas = AssetDatabase.LoadAssetAtPath<Texture2D>(atlasPath);
             return AssetDatabase.LoadAssetAtPath<Sprite>(maskPath);
+        }
+
+        static string SourcePath(string letter) => Folder + (letter == "Y" ? "y" : letter) +
+            (letter == "Z" ? "  (Uppercase)" : " (Uppercase)") + (letter == "M" ? " (1)" : "") + ".jpeg";
+
+        static Texture2D WideTemplate()
+        {
+            // W is wider than the usual height-based crop. Pad it uniformly instead of clipping/stretching it.
+            string path = Folder + "W_Template.png";
+            var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (existing != null) return existing;
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            source.LoadImage(File.ReadAllBytes(SourcePath("W")));
+            const int size = 2048;
+            var pixels = Enumerable.Repeat(new Color32(255, 255, 255, 255), size * size).ToArray();
+            var original = source.GetPixels32();
+            int offset = (source.width - size) / 2;
+            int padding = (size - source.height) / 2;
+            for (int y = 0; y < source.height; y++)
+                System.Array.Copy(original, y * source.width + offset, pixels, (y + padding) * size, size);
+            var result = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            result.SetPixels32(pixels);
+            result.Apply();
+            File.WriteAllBytes(path, result.EncodeToPNG());
+            Object.DestroyImmediate(result);
+            Object.DestroyImmediate(source);
+            Import(path, true);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        static float DistanceToStrokeSquared(Vector2[] path, Vector2 point)
+        {
+            float best = float.MaxValue;
+            for (int i = 1; i < path.Length; i++)
+            {
+                Vector2 direction = path[i] - path[i - 1];
+                float amount = Mathf.Clamp01(Vector2.Dot(point - path[i - 1], direction) / direction.sqrMagnitude);
+                best = Mathf.Min(best, (point - path[i - 1] - amount * direction).sqrMagnitude);
+            }
+            return best;
+        }
+
+        static float DistanceToStraightStrokeSquared(Vector2[] path, Vector2 point)
+        {
+            Vector2 direction = path[1] - path[0];
+            float amount = Mathf.Clamp01(Vector2.Dot(point - path[0], direction) / direction.sqrMagnitude);
+            return (point - path[0] - amount * direction).sqrMagnitude;
         }
 
         static float Project(Vector2[] path, Vector2 point)

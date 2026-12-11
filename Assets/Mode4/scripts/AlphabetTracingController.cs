@@ -221,6 +221,9 @@ namespace WeDraw.Mode4
         {
             Vector2 end = traceGraphic.GetEnd(strokeIndex);
             traceGraphic.ProjectPoint(strokeIndex, position, out float projected, out float distance);
+            bool closed = Vector2.Distance(traceGraphic.GetStart(strokeIndex), end) <= Scaled(finishRadius) * 2f;
+            // A loop's end is also its start: touching there cannot skip the whole circle.
+            if (closed && progress < 0.25f && projected > 0.75f) return;
             if (distance > Scaled(pathTolerance) ||
                 !traceGraphic.IsMovementOnPath(strokeIndex, progress, position, Scaled(pathTolerance)))
             {
@@ -234,7 +237,7 @@ namespace WeDraw.Mode4
 
             // A fast continuous swipe is accepted. Small backward movements never erase progress.
             progress = Mathf.Max(progress, projected);
-            if (Vector2.Distance(position, end) <= Scaled(finishRadius)) progress = 1f;
+            if ((!closed || progress >= 0.8f) && Vector2.Distance(position, end) <= Scaled(finishRadius)) progress = 1f;
             RefreshInstruction();
         }
 

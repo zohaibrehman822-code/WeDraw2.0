@@ -7,13 +7,13 @@ Current layout update (2026-12-09): the panel is nested at Canvas GuideMode Draw
 
 ## Where to drag pictures and sounds
 1. In Project, open Assets/Mode4/Data.
-2. Select Letter_A.asset through Letter_F.asset.
+2. Select Letter_A.asset through Letter_Z.asset.
 3. In the Inspector, use Reward - drag and drop here:
    - Reward Picture: the reward object sprite.
    - Reward Word: its name, for example Apple. Used for the title and tap prompt.
-   - Completion Voice: the full phrase spoken on completion.
-   - Object Tap Voice: the object's name spoken when its picture is tapped.
-   - Success Sound: an optional short celebration effect.
+   - Completion Voice: plays after the shared celebration, and replays on reward picture taps. Assign your letter/word clip here.
+   - Object Tap Voice: fallback for completion and picture taps only when Completion Voice is empty.
+   - Success Sound: optional fallback when no shared Celebration Sound is assigned.
 4. Show Apple Face adds the saved face overlay to the supplied plain apple. Disable it for other objects or artwork that already has a face.
 5. Demo Speed controls this letter's opening thumb speed.
 
@@ -25,7 +25,7 @@ Assign clips to the letter assets, not the scene AudioSources. Voice and effect 
 - Mode4DrawingPanel has AlphabetLessonPanel and AlphabetCompletionReward.
 - Content/LetterClip/TracingSurface has the shared tracing controller and graphic.
 - Content/CompletionReward contains the saved generic reward layout and RewardObject image.
-- A-F selection buttons have AlphabetLessonButton, with Panel and Lesson assigned.
+- A-Z selection buttons have AlphabetLessonButton, with Panel and Lesson assigned.
 - AlphabetLessonPanel's Lessons list determines Next order. After the final lesson, Choose a letter returns to selection.
 - To add another letter later, provide its tracing data asset, assign it to a saved selection button, and include it in Lessons for Next navigation. Changing only a letter sprite cannot create its tracing path/masks.
 
@@ -53,4 +53,33 @@ Assign clips to the letter assets, not the scene AudioSources. Voice and effect 
 ## D/E/F extension (2026-12-09)
 - Six saved selection buttons now load A-F on the same board, with D Duck/E Egg/F Fish rewards. Sounds remain empty for these lessons.
 - E uses four saved progress indicators. See DEF_LESSONS.md for approved stroke/lift order, authoring and current verification.
+
+
+## Shared completion audio (2026-12-11)
+- On Canvas GuideMode Drawing Panel/Mode4DrawingPanel, AlphabetCompletionReward > Celebration Sound references Well Done Celebration Medium Test 03.wav.
+- Completion plays celebration immediately, then the selected lesson Completion Voice after playback ends. Picture taps repeat that voice without replaying celebration. Early taps animate but do not interrupt/overlap the initial sequence.
+- Letter voice slots remain empty for the user to fill later. No AudioSource assignments are needed from the user.
+- Saved RewardVoice/RewardEffects live under the board root, outside hidden reward artwork. Reset/Back/Next and letter changes cancel active/pending audio.
+
+## G/H/I extension (2026-12-11)
+- Nine A-I buttons in three rows now load the same board. G Goat, H House and I Igloo rewards assigned; their sound slots remain empty.
+- G is continuous, H/I have three separate strokes. See GHI_LESSONS.md for approved direction/order and verification.
+- Existing shared completion celebration and A-F lesson assignments are preserved.
+
+
+## J/K/L extension (2026-12-11)
+- Twelve A-L buttons in four columns/three rows open the shared board. J Jam/K Kite/L Lion rewards assigned; new sound slots empty.
+- Approved J hook and L are continuous; J top bar and K strokes require lifts. See JKL_LESSONS.md for paths/testing.
+- Existing A-I assignments/shared audio preserved.
+
+
+## M-R extension (2026-12-11)
+- Eighteen A-R buttons6x3 load shared board. M Mushroom/N Nuts/O Octopus/P Parrot/Q Queen/R Robot assigned; new sounds empty.
+- O/Q full closed loops require full tracing; initial-dot/end shortcuts rejected. Earlier assets/audio preserved. See MNOPQR_LESSONS.md for approved flows and verification.
+
+
+## S-Z extension (2026-12-12)
+- All26 A-Z buttons7x4, final5 centered, load one board. S-Z rewards assigned; their sound slots empty.
+- Wide W uses uniform padding; Whale_Reward.asset uses full supplied texture rather than stray tiny slice. Original source/import IDs unchanged.
+- See STUVWXYZ_LESSONS.md for approved flows and checks. Existing A-R assets/shared audio preserved.
 

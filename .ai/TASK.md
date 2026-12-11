@@ -1,30 +1,32 @@
 # Active Task
 
 Status: COMPLETE
-Last updated: 2026-12-09
+Last updated: 2026-12-12
 
 ## Objective
-Add D/E/F to the shared GuideMode board with selection buttons and Duck/Egg/Fish rewards. Leave sounds empty.
+Add S-Z with supplied Socks/Table/Umbrella/Vase/Whale/Xray fish/Yoyo/Zebra rewards; new sounds empty and all26 buttons saved.
 
 ## Result
-- Saved Letter_D/E/F assets, centered sprite assets, trace masks and isolated progress atlases derived from supplied alphabet images.
-- User-approved flows: D stem then separate curve; E stem then top/middle/bottom bars; F stem then top/middle bars. All bars left-to-right.
-- Six A-F buttons in two rows using existing selection style. Fourth saved indicator supports E. Next order A-B-C-D-E-F, final F returns to selection.
-- Existing tutorial, side-by-side reward, balloons, layout/canonical Canvas reused. All UI persisted; no runtime object creation or changes to A/B/C data.
+- Eight lesson assets, centered sprites/isolated masks and approved flows authored. Whole A-Z on canonical shared board.
+- W full silhouette padded uniformly to2048 square; matching template/mask/path coordinates. Original Y/Z filenames retained.
+- Whale full-texture reward sprite fixes tiny first-slice fragment without touching source/importer/slice IDs.
+-26 buttons7x4, final5 centered; existing style and uniform landscape scaling. No runtime UI creation/new runtime code for S-Z.
+- Existing A-R data/audio unchanged; new voice/effect slots empty.
 
-## Relevant Files
+## Files
 - Assets/Scenes/SampleScene2.unity
-- Assets/Mode4/Data/Letter_D.asset, Letter_E.asset, Letter_F.asset
-- Assets/Mode4/scripts/Editor/Mode4ExtendedAlphabetSetup.cs, Mode4AlphabetSetup.cs, Mode4SharedPanelSetup.cs
-- .ai/DEF_LESSONS.md
+- Assets/Mode4/scripts/Editor/Mode4AlphabetSetup.cs, Mode4ExtendedAlphabetSetup.cs, Mode4SharedPanelSetup.cs
+- Assets/Mode4/Data/Letter_S.asset through Letter_Z.asset and derived alphabet sprites/masks
+- Assets/Mode4/sprites/Alphabets/W_Template.png; Assets/Mode4/sprites/Objects/Whale_Reward.asset
+- .ai/STUVWXYZ_LESSONS.md
 
 ## Verification
-- Actual D/E/F input/lifts/completion, tutorial without ink, rewards/balloons, Next/Choose/Rewrite and A/B/C selection regression passed.
-- Native selection/reward hit bounds, text overflow and aspect/center checks at reference/small/wide landscape sizes passed.
-- Mask ownership/hole/gap checks and idempotent rebuild passed; all lesson hashes preserved. Scene saved, Play stopped, preview settings restored.
-- Existing unrelated ImageFill/empty JSON Play errors remain. No device/build test.
+- Actual all8 tutorial/input/lifts/rewards/balloons/Next; Z Rewrite/recompletion/final Choose passed. W rerun after sprite correction.
+- New mask union/ownership and wide W silhouette/alignment checked. Original A-R selection/reset/R-to-S order passed; original asset hashes unchanged; rerun preserves all26.
+- Selection bounds/native hits/title/text at ref/small/wide; corrected Whale/long X-ray Fish reward geometry/text/control checks at small/wide passed; captures reviewed.
+- User returned live-test control; interrupted/edit-mode previews discarded and normal A saved state restored through authoring, then Play checks rerun.
+- Scene clean/saved, one board/26 unique buttons/no missing scripts; Play stopped and preview settings restored. Existing ImageFill/JSON errors unrelated; no hardware/build test.
 
-## Next Action
-Await user review. Sounds can later be assigned to Letter_D/E/F assets; keep shared Canvas and user artwork.
-
-Restore: Temp/restore/Mode4DEF. Checks/captures: Temp/Mode4DEF.
+## Next
+Await review. All A-Z available. Later assign voices on per-letter Completion Voice.
+Restore/evidence: Temp/restore/Mode4STUVWXYZ and Temp/Mode4STUVWXYZ. No commit requested.

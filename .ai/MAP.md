@@ -8,7 +8,7 @@
 
 ## Mode4 Alphabet Lessons
 - Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old main-Canvas/B/C panels were removed.
-- Assets/Mode4/Data/Letter_A.asset through Letter_F.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
+- Assets/Mode4/Data/Letter_A.asset through Letter_Z.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
 - Assets/Mode4/scripts/AlphabetLesson.cs: letter data schema.
 - Assets/Mode4/scripts/AlphabetLessonPanel.cs and AlphabetLessonButton.cs: data loading, shared navigation and selection bindings.
 - Assets/Mode4/scripts/AlphabetTracingController.cs: input, tutorial, transitions, reset and completion.
@@ -45,4 +45,16 @@
 
 
 - Assets/Mode4/scripts/Editor/Mode4ExtendedAlphabetSetup.cs: D/E/F data authoring and shared setup; .ai/DEF_LESSONS.md documents approved paths/rewards/testing.
+
+
+- .ai/GHI_LESSONS.md: approved G/H/I paths/rewards, nine-button selection and verification; Mode4ExtendedAlphabetSetup.BuildGHI authors missing G-I assets.
+
+
+- .ai/JKL_LESSONS.md: J/K/L approved flows/rewards, twelve-button selection and verification; Mode4ExtendedAlphabetSetup.BuildJKL creates missing J-L assets.
+
+
+- .ai/MNOPQR_LESSONS.md: approved M-R flows/rewards, eighteen-button selection, closed-loop completion guard and verification; Mode4ExtendedAlphabetSetup.BuildMNOPQR creates missing6 assets.
+
+
+- .ai/STUVWXYZ_LESSONS.md: final S-Z flows/rewards, padded W/full Whale sprite,26-button selection and verification; Mode4ExtendedAlphabetSetup.BuildSTUVWXYZ authors missing8 assets.
 

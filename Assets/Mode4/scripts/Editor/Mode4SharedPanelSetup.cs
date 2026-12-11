@@ -34,7 +34,7 @@ namespace WeDraw.Mode4.Editor
                 .First(t => t.name == "AlphabetSelectionPanel");
             if (!AssetDatabase.IsValidFolder(DataFolder)) AssetDatabase.CreateFolder("Assets/Mode4", "Data");
             int lessonCount = 3;
-            while (lessonCount < 6 && AssetDatabase.LoadAssetAtPath<AlphabetLesson>(DataFolder + "/Letter_" + (char)('A' + lessonCount) + ".asset") != null) lessonCount++;
+            while (lessonCount < 26 && AssetDatabase.LoadAssetAtPath<AlphabetLesson>(DataFolder + "/Letter_" + (char)('A' + lessonCount) + ".asset") != null) lessonCount++;
             var lessons = new AlphabetLesson[lessonCount];
             for (int i = 0; i < lessons.Length; i++)
             {
@@ -91,6 +91,12 @@ namespace WeDraw.Mode4.Editor
             objectRoot.name = "RewardObject";
             ConfigureCompletionLayout(content, rewardRoot, objectRoot);
             var rewardData = new SerializedObject(reward);
+            // Audio must be active before the initially hidden reward artwork is revealed.
+            foreach (string field in new[] { "voiceSource", "effectsSource" })
+            {
+                var source = rewardData.FindProperty(field).objectReferenceValue as AudioSource;
+                if (source != null) source.transform.SetParent(board.transform, false);
+            }
             Ref(rewardData, "lesson", lessons[0]);
             Ref(rewardData, "lessonPanel", shared);
             Ref(rewardData, "nextLetter", null);
@@ -119,10 +125,18 @@ namespace WeDraw.Mode4.Editor
                 {
                     var rect = (RectTransform)button.transform;
                     rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * 0.5f;
-                    rect.anchoredPosition = new Vector2((i % 3 - 1) * 185f, i < 3 ? 65f : -85f);
-                    rect.sizeDelta = new Vector2(150f, 120f);
+                    bool threeRows = lessons.Length > 6;
+                    bool fourRows = lessons.Length > 18;
+                    int columns = fourRows ? 7 : lessons.Length > 12 ? 6 : lessons.Length > 9 ? 4 : 3;
+                    int row = i / columns;
+                    int rowCount = Mathf.Min(columns, lessons.Length - row * columns);
+                    float pitch = fourRows ? 100f : columns == 6 ? 120f : 185f;
+                    rect.anchoredPosition = new Vector2((i % columns - (rowCount - 1) * 0.5f) * pitch,
+                        fourRows ? 77f - row * 74f : threeRows ? 65f - row * 98f : i < 3 ? 65f : -85f);
+                    rect.sizeDelta = new Vector2(fourRows ? 88f : columns == 6 ? 102f : 150f, fourRows ? 62f : threeRows ? 80f : 120f);
                     rect.localScale = Vector3.one;
                     button.GetComponentInChildren<TMPro.TMP_Text>(true).text = lessons[i].letter;
+                    if (threeRows) button.GetComponentInChildren<TMPro.TMP_Text>(true).fontSize = fourRows ? 52f : 64f;
                 }
                 var entry = button.GetComponent<AlphabetLessonButton>();
                 if (entry == null) entry = button.gameObject.AddComponent<AlphabetLessonButton>();
