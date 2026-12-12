@@ -72,15 +72,18 @@ namespace WeDraw.Mode4
         {
             if (lesson == null) return;
             bool hasPicture = lesson.rewardPicture != null;
+            bool isNumber = int.TryParse(lesson.letter, out _);
             rewardImage.sprite = hasPicture ? lesson.rewardPicture : lesson.letterSprite;
             rewardImage.preserveAspect = true;
             title.text = hasPicture && !string.IsNullOrWhiteSpace(lesson.rewardWord)
-                ? "<color=#D94332>" + lesson.letter + "</color> for " + lesson.rewardWord
+                ? "<color=#D94332>" + lesson.letter + "</color>" + (isNumber ? " " : " for ") + lesson.rewardWord
                 : "You wrote " + lesson.letter + "!";
             tapHint.text = hasPicture && !string.IsNullOrWhiteSpace(lesson.rewardWord)
-                ? "Tap the " + lesson.rewardWord.ToLowerInvariant() + "!" : "Tap the letter!";
+                ? "Tap the " + lesson.rewardWord.ToLowerInvariant() + "!" : isNumber ? "Tap the number!" : "Tap the letter!";
             foreach (GameObject part in appleFace) part.SetActive(hasPicture && lesson.showAppleFace);
-            nextLabel.text = lessonPanel != null && lessonPanel.HasNext ? "Next letter  >" : "Choose a letter";
+            nextLabel.text = lessonPanel != null && lessonPanel.HasNext
+                ? (isNumber ? "Next number  >" : "Next letter  >")
+                : (isNumber ? "Choose a number" : "Choose a letter");
         }
 
         void Awake()

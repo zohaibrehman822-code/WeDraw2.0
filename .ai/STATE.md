@@ -4,7 +4,29 @@ Memory initialized: YES
 Last updated: 2026-12-12
 
 ## Current Goal
-- Alphabet selection visual polish complete in Canvas Alphabet Selection/AlphabetSelectionPanel. All 26 uppercase lessons still share one tracing board.
+- Category navigation complete: main menu Mode4 (CommingSoonMode) opens GuidedCategoryPanel; AlphabetsButton closes it and opens canonical AlphabetSelectionPanel. Numbers opens NumberSelectionPanel (Number1Button opens its dedicated number tracing board) with Back to category.
+
+## Number One Tracing
+- Dedicated saved board Canvas GuideMode Drawing Panel/NumberDrawingPanel clones the established alphabet layout/components; all scene references internal, return target NumberSelectionPanel. Alphabet board remains separate.
+- Assets/Mode4/Data/Number_1.asset reuses AlphabetLesson data type: one continuous top-to-bottom straight stroke, source Numbers/1.jpeg, Apple.png reward, voice slots empty, per-lesson Demo Speed.
+- Derived 1_Template.png, 1_TraceMask.png and 1_StrokeProgress.png in sprites/Numbers preserve source aspect and original importer. Reward shared component recognizes numeric lessons: 1 Apple / Choose a number, alphabet labels unchanged.
+- Existing tutorial, forgiving tracing, DOTween side-by-side reward, five balloons every completion, shared celebration-first audio, tap, Rewrite and navigation reused. No runtime UI creation.
+- Actual Play pointer tests passed tutorial/no ink/audio, start guard, half fill, outside/resume, completion/audio, Rewrite/recompletion and return routes; A selection regression passed. All 26 alphabet lesson hashes unchanged.
+- Reward native camera/Canvas checks passed 1280x720 and 2340x1080 text/bounds; partial/full actual 2560x1440 screenshots and wide reward inspected. No device test. Rebuild preserves Number_1 data and one number board; no Mode4 compiler errors.
+- Editor authoring: Assets/Mode4/scripts/Editor/Mode4NumberSetup.cs. Reward labels: AlphabetCompletionReward.cs. Restores Temp/restore/NumberOne, evidence Temp/NumberOne. Saved inactive defaults, Play stopped, background preference restored.
+
+## Number Selection
+- Canvas Alphabet Selection/NumberSelectionPanel: simple saved title, centered 1 and Back. Number1Button opens Number_1 on Canvas GuideMode Drawing Panel/NumberDrawingPanel.
+- Numbers entry hides category/shows number selection; Back reverses it. Both panels inactive by default. No new runtime scripts/art.
+- Play onClick route checks passed through Mode4 > Numbers > Back > Alphabets. Isolated text/bounds checks at 1280x720 and 2340x1080 passed; 1280 preview inspected. Physical taps/device untested.
+- Backup: Temp/restore/NumberSelection/SampleScene2.unity. Preview: Temp/GuidedCategory/number-panel.png.
+
+## Category Panel
+- Navigation Play checks passed: Mode4 category, Alphabets selection, existing Back to main menu, and Mode4 reentry. Only scene persistent events changed; no new runtime code.
+- Navigation restore point: Temp/restore/GuidedCategoryNavigation/SampleScene2.unity.
+- GuidedCategoryPanel has centered Content, title, AlphabetsButton and NumbersButton; flat Image backgrounds and editable TMP labels, no new sprites or runtime scripts.
+- Existing 2560x1440 Expand scaler retained. Isolated render/text/bounds checks passed at 1280x720 and 2340x1080. Native raycasts were inconclusive (renderer depth -1); physical hit checks remain unverified; functional routes passed through actual Button.onClick in Play Mode. Saved inactive; Mode4 entry and Alphabets navigation are wired.
+- Backup: Temp/restore/GuidedCategory/SampleScene2.unity. Previews: Temp/GuidedCategory. No physical device test.
 
 ## Alphabet Selection
 - Approved glossy design saved in Assets/Scenes/SampleScene2.unity at Canvas Alphabet Selection/AlphabetSelectionPanel. Mint rim, cream inset, and five glossy tile faces use six imported sprites in Assets/Mode4/sprites/SelectAlphabet. Existing BG, paint decorations, font and Back art reused.
@@ -52,5 +74,10 @@ Last updated: 2026-12-12
 - Existing ImageFill missing-manager/empty JSON Play errors remain unrelated; no new project compiler errors. No device/build test.
 
 ## Resume
-- Await review of the polished selection. No commit/push requested. Optional future lesson voices remain in each lesson Completion Voice.
+- Next: await review or request for more number lessons. No commit/push requested. Optional letter voices remain in each lesson Completion Voice.
 - Restore/evidence: Temp/restore/Mode4STUVWXYZ and Temp/Mode4STUVWXYZ.
+
+
+
+
+
