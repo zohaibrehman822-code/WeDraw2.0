@@ -4,8 +4,15 @@ Memory initialized: YES
 Last updated: 2026-12-12
 
 ## Current Goal
-- Completed S-Z lessons/rewards/buttons. Guided mode now supports all26 uppercase A-Z letters on one saved board.
+- Alphabet selection visual polish complete in Canvas Alphabet Selection/AlphabetSelectionPanel. All 26 uppercase lessons still share one tracing board.
 
+## Alphabet Selection
+- Approved glossy design saved in Assets/Scenes/SampleScene2.unity at Canvas Alphabet Selection/AlphabetSelectionPanel. Mint rim, cream inset, and five glossy tile faces use six imported sprites in Assets/Mode4/sprites/SelectAlphabet. Existing BG, paint decorations, font and Back art reused.
+- Dedicated CanvasScaler uses 2560x1440 Expand. Controls share a center origin, board and key art preserve native aspect, background covers at its own ratio, and paint sprites anchor to viewport edges.
+- Main-menu entry and tracing return target the dedicated panel. All 26 lesson callbacks and return routes, menu entry, and Back-to-menu passed in Play Mode.
+- All 27 control-center raycasts/bounds, TMP and aspect checks passed at 2560x1440, 1280x720, 2340x1080, 1600x1200 and 1080x1920.
+- Saved with Play stopped and no missing scripts on selection. Existing ImageFillManager Console error. Physical devices and notch insets untested.
+- Previous scene backup: Temp/restore/AlphabetPremium/SampleScene2.unity. Captures: Temp/AlphabetPremium.
 ## Current Setup
 - Scene: Assets/Scenes/SampleScene2.unity. Board: Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old duplicate/B/C roots removed.
 -26 saved buttons7 columns/4 rows; final5 centered. Existing sliced button/TMP style retained; full-set size88x62/font52, pitch100/74, row centers77/3/-71/-145. Earlier partial-set layouts remain supported.
@@ -45,5 +52,5 @@ Last updated: 2026-12-12
 - Existing ImageFill missing-manager/empty JSON Play errors remain unrelated; no new project compiler errors. No device/build test.
 
 ## Resume
-- Await user review. No commit/push requested. All A-Z now present; add voices later through each lesson Completion Voice.
+- Await review of the polished selection. No commit/push requested. Optional future lesson voices remain in each lesson Completion Voice.
 - Restore/evidence: Temp/restore/Mode4STUVWXYZ and Temp/Mode4STUVWXYZ.
