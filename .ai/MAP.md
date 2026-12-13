@@ -3,11 +3,13 @@
 ## Agent Entry Points
 - AGENTS.md: shared startup, narrow inspection and memory maintenance instructions.
 - .ai/STATE.md and TASK.md: current state and active task.
+- .ai/ALPHABETS_GUIDE.md: primary current A-Z implementation reference, flows, data/audio slots, scene paths and change instructions.
+- .ai/NUMBERS_GUIDE.md: primary current 1-10 implementation reference, counting rewards, lift rules, authoring limits and verification.
 - .ai/PROJECT.md and DECISIONS.md: stable context and approved choices.
 - .ai/MEMORY.md and TASKS.md: historical detail, loaded selectively.
 
 ## Mode4 Alphabet Lessons
-- Assets/Scenes/SampleScene2.unity: AlphabetSelectionPanel and one shared Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Old main-Canvas/B/C panels were removed.
+- Assets/Scenes/SampleScene2.unity: canonical Canvas Alphabet Selection/AlphabetSelectionPanel and shared Canvas GuideMode Drawing Panel/Mode4DrawingPanel. Use full paths; inactive legacy names may remain.
 - Assets/Mode4/Data/Letter_A.asset through Letter_Z.asset: per-letter tracing and reward data. Drag reward pictures/voices/effects here.
 - Assets/Mode4/scripts/AlphabetLesson.cs: letter data schema.
 - Assets/Mode4/scripts/AlphabetLessonPanel.cs and AlphabetLessonButton.cs: data loading, shared navigation and selection bindings.
@@ -16,7 +18,7 @@
 - Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage under the GuideMode Canvas.
 - Assets/Mode4/scripts/AlphabetBalloonCelebration.cs: five saved, non-interactive balloons floating up on each completed attempt; tuning on the shared panel.
 - .ai/BALLOONS.md: balloon setup, replay behaviour and verification.
-- AlphabetSelectionPanel retains its pre-polish hierarchy with direct A/B/C buttons. The landscape polish utility and its additional UI groups were removed at the user's request.
+- Canonical AlphabetSelectionPanel has the saved glossy mint-rim design, direct A-Z buttons and dedicated Canvas. See ALPHABETS_GUIDE.md; older group notes may describe earlier layouts.
 - .ai/SIDE_BY_SIDE_REWARD.md: current filled-letter-left/reward-right layout, tuning and verification.
 - Assets/Mode4/scripts/Editor/Mode4AppleRewardSetup.cs: edit-mode reward authoring; preserves assigned audio clips when rerun.
 - .ai/APPLE_REWARD.md: reward Inspector setup and verification notes.

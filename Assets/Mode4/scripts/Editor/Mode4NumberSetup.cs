@@ -30,6 +30,13 @@ namespace WeDraw.Mode4.Editor
                 .transform.Find("NumberSelectionPanel").gameObject;
             var lesson = AssetDatabase.LoadAssetAtPath<AlphabetLesson>(LessonPath);
             if (lesson == null) lesson = CreateLesson();
+            var lessons = new List<AlphabetLesson> { lesson };
+            for (int n = 2; n <= 10; n++)
+            {
+                var next = AssetDatabase.LoadAssetAtPath<AlphabetLesson>("Assets/Mode4/Data/Number_" + n + ".asset");
+                if (next == null) break;
+                lessons.Add(next);
+            }
             var existing = canvas.Find("NumberDrawingPanel");
             var board = existing != null ? existing.gameObject
                 : UnityEngine.Object.Instantiate(canvas.Find("Mode4DrawingPanel").gameObject, canvas, false);
@@ -41,8 +48,9 @@ namespace WeDraw.Mode4.Editor
             var graphic = board.GetComponentInChildren<AlphabetTraceGraphic>(true);
             var reward = board.GetComponent<AlphabetCompletionReward>();
             var panelData = new SerializedObject(panel);
-            panelData.FindProperty("lessons").arraySize = 1;
-            panelData.FindProperty("lessons").GetArrayElementAtIndex(0).objectReferenceValue = lesson;
+            panelData.FindProperty("lessons").arraySize = lessons.Count;
+            for (int i = 0; i < lessons.Count; i++)
+                panelData.FindProperty("lessons").GetArrayElementAtIndex(i).objectReferenceValue = lessons[i];
             panelData.FindProperty("currentLesson").objectReferenceValue = lesson;
             panelData.ApplyModifiedProperties();
             var tracingData = new SerializedObject(tracing);
@@ -53,27 +61,81 @@ namespace WeDraw.Mode4.Editor
             board.transform.Find("Content/LetterTemplate").GetComponent<UnityEngine.UI.Image>().sprite = lesson.letterSprite;
             board.transform.Find("Content/LetterClip").GetComponent<UnityEngine.UI.Image>().sprite = lesson.clipSprite;
             tracing.SetDemoSpeed(lesson.demoSpeed);
+            ConfigureCountingPictures(board, reward);
             reward.ConfigureLesson(lesson, panel);
             tracing.ResetTracing();
             board.GetComponent<AlphabetBoardLayout>().FitToParent();
 
-            var button = selection.transform.Find("Content/Number1Button").GetComponent<UnityEngine.UI.Button>();
-            var entry = button.GetComponent<AlphabetLessonButton>();
-            if (entry == null) entry = Undo.AddComponent<AlphabetLessonButton>(button.gameObject);
-            var entryData = new SerializedObject(entry);
-            entryData.FindProperty("panel").objectReferenceValue = panel;
-            entryData.FindProperty("lesson").objectReferenceValue = lesson;
-            entryData.ApplyModifiedProperties();
-            for (int i = button.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
-                if (button.onClick.GetPersistentTarget(i) == entry)
-                    UnityEventTools.RemovePersistentListener(button.onClick, i);
-            UnityEventTools.AddPersistentListener(button.onClick, entry.OpenLesson);
-            foreach (var component in new Component[] { panel, tracing, graphic, reward, button, entry })
+            foreach (var selected in lessons)
+            {
+                var name = "Number" + selected.letter + "Button";
+                var existingButton = selection.transform.Find("Content/" + name);
+                var button = existingButton != null ? existingButton.GetComponent<UnityEngine.UI.Button>()
+                    : UnityEngine.Object.Instantiate(selection.transform.Find("Content/Number1Button").gameObject,
+                        selection.transform.Find("Content"), false).GetComponent<UnityEngine.UI.Button>();
+                button.name = name;
+                if (lessons.Count > 1)
+                {
+                    var rect = (RectTransform)button.transform;
+                    int index = lessons.IndexOf(selected);
+                    int columns = Mathf.Min(5, lessons.Count);
+                    int row = index / columns;
+                    int rowCount = Mathf.Min(columns, lessons.Count - row * columns);
+                    rect.anchoredPosition = new Vector2((index % columns - (rowCount - 1) * .5f) * 260f,
+                        lessons.Count > 5 ? 65f - row * 210f : -25f);
+                    rect.sizeDelta = new Vector2(220f, lessons.Count > 5 ? 180f : 230f);
+                }
+                button.GetComponentInChildren<TMPro.TMP_Text>(true).text = selected.letter;
+                var entry = button.GetComponent<AlphabetLessonButton>();
+                if (entry == null) entry = Undo.AddComponent<AlphabetLessonButton>(button.gameObject);
+                var entryData = new SerializedObject(entry);
+                entryData.FindProperty("panel").objectReferenceValue = panel;
+                entryData.FindProperty("lesson").objectReferenceValue = selected;
+                entryData.ApplyModifiedProperties();
+                for (int i = button.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
+                    if (button.onClick.GetPersistentTarget(i) == entry)
+                        UnityEventTools.RemovePersistentListener(button.onClick, i);
+                UnityEventTools.AddPersistentListener(button.onClick, entry.OpenLesson);
+                EditorUtility.SetDirty(button);
+                EditorUtility.SetDirty(entry);
+            }
+            foreach (var component in new Component[] { panel, tracing, graphic, reward })
                 EditorUtility.SetDirty(component);
             AssetDatabase.SaveAssets();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Selection.activeObject = lesson;
+        }
+
+        static void ConfigureCountingPictures(GameObject board, AlphabetCompletionReward reward)
+        {
+            var root = board.transform.Find("Content/CompletionReward/RewardObject");
+            var data = new SerializedObject(reward);
+            var slots = data.FindProperty("countingPictures");
+            slots.arraySize = 10;
+            for (int i = 0; i < slots.arraySize; i++)
+            {
+                string name = "CountingPicture" + (i + 1);
+                var child = root.Find(name);
+                if (child == null)
+                {
+                    var go = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
+                    go.transform.SetParent(root, false);
+                    go.layer = root.gameObject.layer;
+                    child = go.transform;
+                    var rect = (RectTransform)child;
+                    rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
+                    var button = go.GetComponent<UnityEngine.UI.Button>();
+                    button.targetGraphic = go.GetComponent<UnityEngine.UI.Image>();
+                    var navigation = button.navigation;
+                    navigation.mode = UnityEngine.UI.Navigation.Mode.None;
+                    button.navigation = navigation;
+                    UnityEventTools.AddPersistentListener(button.onClick, reward.TapApple);
+                }
+                slots.GetArrayElementAtIndex(i).objectReferenceValue = child.GetComponent<UnityEngine.UI.Image>();
+                child.gameObject.SetActive(false);
+            }
+            data.ApplyModifiedProperties();
         }
 
         static AlphabetLesson CreateLesson()
@@ -156,7 +218,7 @@ namespace WeDraw.Mode4.Editor
             queue.Enqueue(index);
         }
 
-        static void WriteTexture(string path, int width, int height, Color32[] pixels, bool sprite, bool srgb)
+        internal static void WriteTexture(string path, int width, int height, Color32[] pixels, bool sprite, bool srgb)
         {
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
             texture.SetPixels32(pixels);

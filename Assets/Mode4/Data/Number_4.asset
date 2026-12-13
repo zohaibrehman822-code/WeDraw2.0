@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7128d8915b6920b47a70dcfd50bf2522, type: 3}
+  m_Name: Number_4
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Mode4.AlphabetLesson
+  letter: 4
+  rewardPicture: {fileID: 8042762996496791656, guid: c53ee80c603461f4c9fab453f8b05604, type: 3}
+  rewardWord: Fish
+  completionVoice: {fileID: 0}
+  objectTapVoice: {fileID: 0}
+  successSound: {fileID: 0}
+  showAppleFace: 0
+  demoSpeed: 600
+  letterSprite: {fileID: 21300000, guid: 4b6ae43e8c4cdf94d9d7fdd1dbe1a9b4, type: 3}
+  clipSprite: {fileID: 21300000, guid: a7061eb41f1384f4597adff6e74c6122, type: 3}
+  strokeMasks: {fileID: 2800000, guid: 5f48560c3ce226f4d8867ac9f7239030, type: 3}
+  inkMaterial: {fileID: 2100000, guid: d0fbfcec9d37b834d801d744820d47f8, type: 2}
+  useProgressTexture: 1
+  inkColor: {r: 1, g: 0, b: 0, a: 1}
+  strokes:
+  - start: {x: 0.5677083, y: 0.79817706}
+    end: {x: 0.71744794, y: 0.3606771}
+    points:
+    - {x: 0.5677083, y: 0.79817706}
+    - {x: 0.28450522, y: 0.3606771}
+    - {x: 0.71744794, y: 0.3606771}
+    liftBefore: 0
+    instruction: Down, then across
+  - start: {x: 0.6145833, y: 0.7526042}
+    end: {x: 0.6145833, y: 0.1875}
+    points:
+    - {x: 0.6145833, y: 0.7526042}
+    - {x: 0.6145833, y: 0.1875}
+    liftBefore: 1
+    instruction: Trace down

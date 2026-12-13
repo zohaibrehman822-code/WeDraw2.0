@@ -30,6 +30,8 @@ namespace WeDraw.Mode4
         [SerializeField] TMPro.TMP_Text tapHint;
         [SerializeField] TMPro.TMP_Text nextLabel;
         [SerializeField] GameObject[] appleFace;
+        [Tooltip("Pre-authored picture slots for number counting rewards. No images are created at runtime.")]
+        [SerializeField] UnityEngine.UI.Image[] countingPictures = new UnityEngine.UI.Image[0];
 
         [Header("Optional audio - drag clips here")]
         [SerializeField] AudioSource voiceSource;
@@ -72,15 +74,34 @@ namespace WeDraw.Mode4
         {
             if (lesson == null) return;
             bool hasPicture = lesson.rewardPicture != null;
-            bool isNumber = int.TryParse(lesson.letter, out _);
+            bool isNumber = int.TryParse(lesson.letter, out int number);
             rewardImage.sprite = hasPicture ? lesson.rewardPicture : lesson.letterSprite;
             rewardImage.preserveAspect = true;
+            bool counting = hasPicture && isNumber && number > 1 && number <= countingPictures.Length;
+            rewardImage.enabled = !counting;
+            for (int i = 0; i < countingPictures.Length; i++)
+            {
+                var picture = countingPictures[i];
+                picture.gameObject.SetActive(counting && i < number);
+                if (!counting || i >= number) continue;
+                picture.sprite = lesson.rewardPicture;
+                picture.preserveAspect = true;
+                int columns = number <= 4 ? 2 : number <= 6 ? 3 : number <= 8 ? 4 : 5;
+                int rows = Mathf.CeilToInt((float)number / columns);
+                int row = i / columns;
+                int rowCount = Mathf.Min(columns, number - row * columns);
+                float pitch = rewardImage.rectTransform.rect.width / columns;
+                picture.rectTransform.sizeDelta = new Vector2(pitch - 12f, rows == 1 ? 240f : 146f);
+                picture.rectTransform.anchoredPosition = new Vector2(
+                    (i % columns - (rowCount - 1) * .5f) * pitch,
+                    ((rows - 1) * .5f - row) * 160f);
+            }
             title.text = hasPicture && !string.IsNullOrWhiteSpace(lesson.rewardWord)
                 ? "<color=#D94332>" + lesson.letter + "</color>" + (isNumber ? " " : " for ") + lesson.rewardWord
                 : "You wrote " + lesson.letter + "!";
             tapHint.text = hasPicture && !string.IsNullOrWhiteSpace(lesson.rewardWord)
                 ? "Tap the " + lesson.rewardWord.ToLowerInvariant() + "!" : isNumber ? "Tap the number!" : "Tap the letter!";
-            foreach (GameObject part in appleFace) part.SetActive(hasPicture && lesson.showAppleFace);
+            foreach (GameObject part in appleFace) part.SetActive(hasPicture && !counting && lesson.showAppleFace);
             nextLabel.text = lessonPanel != null && lessonPanel.HasNext
                 ? (isNumber ? "Next number  >" : "Next letter  >")
                 : (isNumber ? "Choose a number" : "Choose a letter");

@@ -1,30 +1,21 @@
 # Active Task
 
 Status: COMPLETE
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ## Objective
-Implement number 1 guided tracing in a new panel inside Canvas GuideMode Drawing Panel. One top-to-bottom stroke, one Apple reward, same flow as alphabets; voice slots empty.
+Write two Markdown references in .ai so future changes can resume from an alphabet guide or a number guide.
 
 ## Result
-- Saved NumberDrawingPanel under requested Canvas in Assets/Scenes/SampleScene2.unity.
-- NumberSelectionPanel/Content/Number1Button opens Assets/Mode4/Data/Number_1.asset; drawing Back/Choose returns to number selection.
-- Reused existing tracing/tutorial/reward/layout/balloon components; all references internal to number board, no runtime-created UI.
-- Source Assets/Mode4/sprites/Numbers/1.jpeg preserved; three derived template/mask/progress PNGs next to it. Apple.png assigned.
-- Opening thumb only, single downward stroke, side-by-side 1 Apple reward, five balloons each completion, existing celebration sound; number voices empty.
-- AlphabetCompletionReward formats numeric title/navigation labels. A-Z data assets unchanged.
-- New editor authoring menu WeDraw/Mode4/Create Number One Lesson; rerun preserves Number_1 settings and unique board.
+- ALPHABETS_GUIDE.md: A-Z navigation/board/data/flow, approved writing and reward table, Inspector/audio slots, script map, masks/artwork exceptions, responsive constraints and change workflow.
+- NUMBERS_GUIDE.md: 1-10 setup/paths/counts, reused alphabet classes, ten saved reward slots, mask coordinates/padded 10, editor builders/caps and extension workflow.
+- Both distinguish actual data from historical notes and preserve user audio/art assignments. C's blank Reward Word/fallback recorded rather than changed.
+- STATE and MAP point to both guides. Stale alphabet-selection layout statements in MAP corrected.
 
 ## Verification
-- Actual Play pointer tests: tutorial without ink/reward/audio; bottom-start guard; half-fill/outside/resume; genuine completion/celebration; tap/Rewrite/recompletion; Choose/Back; existing A entry passed.
-- Mask nonempty and union matches. No original-board scene refs/missing scripts. Native Canvas camera reward checks at 1280x720 and 2340x1080 passed text/control bounds; actual partial/full 2560x1440 and wide reward previews reviewed.
-- All 26 original lesson hashes unchanged; no Mode4 source compile errors. No device/build test.
-- User interrupted initial previews then granted control; interrupted results discarded and fresh checks passed.
-- Scene saved, inactive defaults, Play stopped, runInBackground restored. Restore Temp/restore/NumberOne; evidence Temp/NumberOne.
-
-## Inspector
-- Number_1.asset: Reward Picture, Completion Voice, Object Tap Voice, Demo Speed.
-- NumberDrawingPanel / Alphabet Completion Reward: Celebration Sound.
+- Cross-checked data schema/loader/reward/authoring code and all 26 letter asset instruction/lift/reward summaries against current state.
+- Checked guide links and referenced script paths. Documentation-only task; no new Unity tests or code/asset changes.
+- Previous implementation test status retained in STATE and guides.
 
 ## Next
-Await review or more number lessons.
+Await next request. Read the relevant guide before targeted source inspection; keep guides current after implementation changes.
